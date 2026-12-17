@@ -58,7 +58,10 @@
    "provider": "gemini"
   },
   "video": {
-   "state": "idle"
+   "state": "running",
+   "started": "2026-12-17T04:36:56+00:00",
+   "note": "drawing frames",
+   "error": null
   },
   "frame_check": {
    "state": "idle"
