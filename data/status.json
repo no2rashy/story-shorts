@@ -41,29 +41,29 @@
     },
     "strategy": {
       "state": "done",
-      "started": "2026-12-17T05:08:06+00:00",
+      "started": "2026-12-17T05:19:13+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-17T05:08:10+00:00",
-      "secs": 4.2,
+      "ended": "2026-12-17T05:19:18+00:00",
+      "secs": 4.7,
       "provider": "claude"
     },
     "script": {
       "state": "done",
-      "started": "2026-12-17T05:08:12+00:00",
+      "started": "2026-12-17T05:19:20+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-17T05:08:26+00:00",
-      "secs": 14.3,
+      "ended": "2026-12-17T05:19:35+00:00",
+      "secs": 14.7,
       "provider": "claude"
     },
     "video": {
       "state": "failed",
-      "started": "2026-12-17T05:08:28+00:00",
+      "started": "2026-12-17T05:19:38+00:00",
       "note": "drawing frames",
-      "error": "RuntimeError: Pollinations didn't return an image: legacy 503 application/json; charset=utf-8 {\"status\":503,\"success\":false,\"error\":{\"code\":\"SERVICE_UNAVAILABLE\",\"message\":\"The Classic API is at its limit right now | legacy 503 application/json; charset=utf-8 {\"status\":503,\"success\":false,\"error\":{\"",
-      "ended": "2026-12-17T05:16:38+00:00",
-      "secs": 490.9
+      "error": "RuntimeError: Pollinations didn't return an image: gen 402 application/json {\"success\":false,\"error\":{\"message\":\"This key has $0.0000 left. This request needs $0.0020 available. Raise the key budget (https://enter.pollinations.ai/edit-key?id=VTHomwH5ai6PAhPE3qB5RAt2115WRMnp&r | legacy 503 applicatio",
+      "ended": "2026-12-17T05:27:49+00:00",
+      "secs": 491.6
     },
     "frame_check": {
       "state": "idle"
@@ -79,6 +79,23 @@
     }
   },
   "runs": [
+    {
+      "id": "20261217-051911",
+      "kind": "daily",
+      "started": "2026-12-17T05:19:11+00:00",
+      "state": "failed",
+      "ended": "2026-12-17T05:27:51+00:00",
+      "brains": [
+        {
+          "task": "strategy",
+          "provider": "claude"
+        },
+        {
+          "task": "script",
+          "provider": "claude"
+        }
+      ]
+    },
     {
       "id": "20261217-050804",
       "kind": "daily",
@@ -149,11 +166,11 @@
     }
   ],
   "run": {
-    "id": "20261217-050804",
+    "id": "20261217-051911",
     "kind": "daily",
-    "started": "2026-12-17T05:08:04+00:00",
+    "started": "2026-12-17T05:19:11+00:00",
     "state": "failed",
-    "ended": "2026-12-17T05:16:40+00:00",
+    "ended": "2026-12-17T05:27:51+00:00",
     "brains": [
       {
         "task": "strategy",
