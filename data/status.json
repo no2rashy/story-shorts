@@ -238,35 +238,9 @@
   }
  ],
  "run": {
-  "id": "20261217-055514",
+  "id": "20261217-121546",
   "kind": "daily",
-  "started": "2026-12-17T05:55:14+00:00",
-  "state": "done",
-  "ended": "2026-12-17T05:59:29+00:00",
-  "title": "The Sock That Came Back Every Morning",
-  "seconds": 45.5,
-  "took": 253,
-  "brains": [
-   {
-    "task": "strategy",
-    "provider": "claude"
-   },
-   {
-    "task": "script",
-    "provider": "claude"
-   },
-   {
-    "task": "frame_check",
-    "provider": "claude"
-   },
-   {
-    "task": "frame_check",
-    "provider": "claude"
-   },
-   {
-    "task": "cover",
-    "provider": "claude"
-   }
-  ]
+  "started": "2026-12-17T12:15:46+00:00",
+  "state": "running"
  }
 }
