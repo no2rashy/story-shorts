@@ -9,7 +9,8 @@ from pathlib import Path
 import requests
 from PIL import Image, ImageDraw, ImageFont
 
-POLLINATIONS = os.environ.get("POLLINATIONS_BASE", "https://image.pollinations.ai/prompt/")
+LEGACY = "https://image.pollinations.ai/prompt/"   # keyless, 1 request / 15s, may watermark
+GEN = "https://gen.pollinations.ai/image/"         # needs a free key from enter.pollinations.ai
 
 
 def scene_prompt(cfg, story, scene):
@@ -23,24 +24,30 @@ def scene_prompt(cfg, story, scene):
 
 def _fetch(cfg, prompt, seed):
     ic = cfg["images"]
-    q = {
-        "width": ic["width"], "height": ic["height"], "seed": seed,
-        "model": ic.get("model", "flux"), "nologo": "true", "enhance": "false",
-        "negative": cfg["style_def"].get("negative", "text, watermark, logo, blurry"),
-    }
-    url = POLLINATIONS + urllib.parse.quote(prompt[:1800]) + "?" + urllib.parse.urlencode(q)
-    headers = {}
-    if os.environ.get("POLLINATIONS_TOKEN"):
-        headers["Authorization"] = f"Bearer {os.environ['POLLINATIONS_TOKEN']}"
-    for attempt in range(5):
-        try:
-            r = requests.get(url, headers=headers, timeout=180)
-            if r.ok and r.headers.get("content-type", "").startswith("image") and len(r.content) > 20_000:
-                return Image.open(io.BytesIO(r.content)).convert("RGB")
-        except requests.RequestException:
-            pass
-        time.sleep(10 * (attempt + 1))   # free tier: one request at a time, back off on errors
-    raise RuntimeError("Pollinations didn't return an image")
+    q = {"width": ic["width"], "height": ic["height"], "seed": seed,
+         "model": ic.get("model", "flux"), "nologo": "true", "enhance": "false"}
+    token = os.environ.get("POLLINATIONS_TOKEN")
+    path = urllib.parse.quote(prompt[:1500])
+    routes = []
+    if token:
+        routes.append(("gen", GEN + path + "?" + urllib.parse.urlencode(q), {"Authorization": f"Bearer {token}"}, 3))
+    routes.append(("legacy", LEGACY + path + "?" + urllib.parse.urlencode(q), {}, 16))
+    errors = []
+    for name, url, headers, gap in routes:
+        for attempt in range(4):
+            try:
+                r = requests.get(url, headers=headers, timeout=180)
+                ct = r.headers.get("content-type", "")
+                if r.ok and ct.startswith("image") and len(r.content) > 20_000:
+                    time.sleep(gap)
+                    return Image.open(io.BytesIO(r.content)).convert("RGB")
+                errors.append(f"{name} {r.status_code} {ct} {r.text[:120] if not ct.startswith('image') else len(r.content)}")
+                if r.status_code in (401, 402, 403):
+                    break  # needs a key / out of credit: try the next route
+            except requests.RequestException as ex:
+                errors.append(f"{name} {type(ex).__name__}")
+            time.sleep(gap * (attempt + 1))
+    raise RuntimeError("Pollinations didn't return an image: " + " | ".join(errors[-4:]))
 
 
 def _placeholder(cfg, idx, text):
@@ -86,6 +93,4 @@ def draw(cfg, story, i, outdir: Path, offline=False, fix=None, attempt=0):
     img = _placeholder(cfg, i, scene["image_prompt"]) if offline else _fetch(cfg, prompt, seed)
     p = outdir / f"scene_{i:02d}.png"
     img.save(p)
-    if not offline:
-        time.sleep(3)
     return p
