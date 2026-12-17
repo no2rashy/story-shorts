@@ -9,7 +9,7 @@ from pathlib import Path
 import requests
 from PIL import Image, ImageDraw, ImageFont
 
-LEGACY = "https://image.pollinations.ai/prompt/"   # keyless, 1 request / 15s, may watermark
+LEGACY = "https://image.pollinations.ai/prompt/"   # keyless, 1 image / 45s, often overloaded
 GEN = "https://gen.pollinations.ai/image/"         # needs a free key from enter.pollinations.ai
 
 
@@ -26,12 +26,12 @@ def _fetch(cfg, prompt, seed):
     ic = cfg["images"]
     q = {"width": ic["width"], "height": ic["height"], "seed": seed,
          "model": ic.get("model", "flux"), "nologo": "true", "enhance": "false"}
-    token = os.environ.get("POLLINATIONS_TOKEN")
+    token = "".join((os.environ.get("POLLINATIONS_TOKEN") or "").split())
     path = urllib.parse.quote(prompt[:1500])
     routes = []
     if token:
         routes.append(("gen", GEN + path + "?" + urllib.parse.urlencode(q), {"Authorization": f"Bearer {token}"}, 3))
-    routes.append(("legacy", LEGACY + path + "?" + urllib.parse.urlencode(q), {}, 16))
+    routes.append(("legacy", LEGACY + path + "?" + urllib.parse.urlencode(q), {}, 48))  # free cap: 1 image / 45s
     errors = []
     for name, url, headers, gap in routes:
         for attempt in range(4):

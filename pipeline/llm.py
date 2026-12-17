@@ -64,7 +64,11 @@ def _claude(cfg, prompt, images):
            "--max-turns", str(len(images) + 4 if images else 2)]
     if images:
         cmd += ["--allowedTools", "Read"]
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=900)
+    env = dict(os.environ)
+    for k in ("CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_API_KEY"):
+        if env.get(k):
+            env[k] = "".join(env[k].split())  # pasted tokens often pick up spaces/line breaks
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=900, env=env)
     try:
         data = json.loads(r.stdout)
     except json.JSONDecodeError:
