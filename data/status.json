@@ -31,7 +31,10 @@
    "secs": 2.2
   },
   "hook": {
-   "state": "idle"
+   "state": "running",
+   "started": "2026-12-17T04:32:21+00:00",
+   "note": "",
+   "error": null
   },
   "strategy": {
    "state": "idle"
