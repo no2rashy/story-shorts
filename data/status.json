@@ -41,51 +41,91 @@
     },
     "strategy": {
       "state": "done",
-      "started": "2026-12-17T05:49:23+00:00",
+      "started": "2026-12-17T05:55:16+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-17T05:49:27+00:00",
-      "secs": 3.9,
+      "ended": "2026-12-17T05:55:21+00:00",
+      "secs": 4.9,
       "provider": "claude"
     },
     "script": {
       "state": "done",
-      "started": "2026-12-17T05:49:29+00:00",
+      "started": "2026-12-17T05:55:23+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-17T05:49:40+00:00",
-      "secs": 11.7,
+      "ended": "2026-12-17T05:55:36+00:00",
+      "secs": 13.4,
       "provider": "claude"
     },
     "video": {
-      "state": "failed",
-      "started": "2026-12-17T05:52:19+00:00",
+      "state": "done",
+      "started": "2026-12-17T05:58:31+00:00",
       "note": "voice, captions, music",
-      "error": "AttributeError: module 'torch.jit' has no attribute 'script'",
-      "ended": "2026-12-17T05:52:30+00:00",
-      "secs": 11.4,
+      "error": null,
+      "ended": "2026-12-17T05:59:14+00:00",
+      "secs": 43.3,
       "provider": null
     },
     "frame_check": {
       "state": "done",
-      "started": "2026-12-17T05:50:28+00:00",
+      "started": "2026-12-17T05:56:33+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-17T05:52:17+00:00",
-      "secs": 109.0,
+      "ended": "2026-12-17T05:58:29+00:00",
+      "secs": 116.3,
       "provider": "claude"
     },
     "cover": {
-      "state": "idle"
+      "state": "done",
+      "started": "2026-12-17T05:59:16+00:00",
+      "note": "",
+      "error": null,
+      "ended": "2026-12-17T05:59:25+00:00",
+      "secs": 9.3,
+      "provider": "claude"
     },
     "review": {
-      "state": "idle"
+      "state": "waiting",
+      "note": "The Sock That Came Back Every Morning",
+      "started": "2026-12-17T05:59:27+00:00"
     },
     "post": {
       "state": "idle"
     }
   },
   "runs": [
+    {
+      "id": "20261217-055514",
+      "kind": "daily",
+      "started": "2026-12-17T05:55:14+00:00",
+      "state": "done",
+      "ended": "2026-12-17T05:59:29+00:00",
+      "title": "The Sock That Came Back Every Morning",
+      "seconds": 45.5,
+      "took": 253,
+      "brains": [
+        {
+          "task": "strategy",
+          "provider": "claude"
+        },
+        {
+          "task": "script",
+          "provider": "claude"
+        },
+        {
+          "task": "frame_check",
+          "provider": "claude"
+        },
+        {
+          "task": "frame_check",
+          "provider": "claude"
+        },
+        {
+          "task": "cover",
+          "provider": "claude"
+        }
+      ]
+    },
     {
       "id": "20261217-054921",
       "kind": "daily",
@@ -198,11 +238,14 @@
     }
   ],
   "run": {
-    "id": "20261217-054921",
+    "id": "20261217-055514",
     "kind": "daily",
-    "started": "2026-12-17T05:49:21+00:00",
-    "state": "failed",
-    "ended": "2026-12-17T05:52:32+00:00",
+    "started": "2026-12-17T05:55:14+00:00",
+    "state": "done",
+    "ended": "2026-12-17T05:59:29+00:00",
+    "title": "The Sock That Came Back Every Morning",
+    "seconds": 45.5,
+    "took": 253,
     "brains": [
       {
         "task": "strategy",
@@ -218,6 +261,10 @@
       },
       {
         "task": "frame_check",
+        "provider": "claude"
+      },
+      {
+        "task": "cover",
         "provider": "claude"
       }
     ]
