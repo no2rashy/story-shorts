@@ -1,0 +1,89 @@
+name: Daily agents
+
+on:
+  schedule:
+    - cron: "0 6 * * *"       # 6am UTC (6am UK in winter, 7am in summer)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "full = whole loop, generate = skip analytics/replies/research"
+        default: full
+        type: choice
+        options: [full, generate]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: repo-write
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ github.token }}
+      STATUS_BRANCH: status          # live dashboard updates
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+      UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+      UPLOAD_POST_USER: ${{ secrets.UPLOAD_POST_USER }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng fonts-dejavu-core jq
+          npm install -g @anthropic-ai/claude-code
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt "kokoro>=0.9"
+
+      - name: Cache voice model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: kokoro-v1
+
+      - name: Run the agents
+        run: python run.py ${{ inputs.mode == 'generate' && 'generate' || 'daily' }}
+
+      - name: Open the review issue
+        run: |
+          ID=$(cat out/latest.txt); D="out/$ID"
+          TITLE=$(jq -r .title "$D/story.json")
+          gh release create "video-$ID" "$D/video.mp4" "$D/cover.jpg" "$D/story.json" --prerelease --title "$TITLE" --notes "Pending review"
+          VURL=$(gh release view "video-$ID" --json assets -q '.assets[] | select(.name=="video.mp4") | .url')
+          CURL=$(gh release view "video-$ID" --json assets -q '.assets[] | select(.name=="cover.jpg") | .url')
+          sed -e "s|VIDEO_URL|$VURL|" -e "s|COVER_URL|$CURL|" "$D/review.md" > body.md
+          gh label create pending-review --color FBCA04 --force
+          gh issue create --title "Review: $TITLE" --label pending-review --body-file body.md
+
+      - name: Open the replies issue
+        if: always()
+        run: |
+          ID=$(cat out/latest.txt 2>/dev/null || true)
+          F="out/$ID/replies.md"
+          [ -n "$ID" ] && [ -f "$F" ] || exit 0
+          gh label create pending-replies --color 1D76DB --force
+          gh issue create --title "Replies: $(date +%d\ %b)" --label pending-replies --body-file "$F"
+
+      - name: Save what the agents learned
+        if: always()
+        run: |
+          git config user.name "story-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/
+          git commit -m "agents: $(date -u +%F)" || exit 0
+          git pull --rebase -q && git push

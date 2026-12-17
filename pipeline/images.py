@@ -14,7 +14,8 @@ POLLINATIONS = os.environ.get("POLLINATIONS_BASE", "https://image.pollinations.a
 
 def scene_prompt(cfg, story, scene):
     looks = "; ".join(f"{c['name']}: {c['look']}" for c in story.get("characters", []))
-    parts = [cfg["style_def"]["prompt_prefix"], scene["image_prompt"]]
+    style = cfg["styles"].get(story.get("style"), cfg["style_def"])
+    parts = [style["prompt_prefix"], scene["image_prompt"]]
     if looks:
         parts.append(f"Characters: {looks}")
     return ". ".join(parts)
@@ -25,7 +26,7 @@ def _fetch(cfg, prompt, seed):
     q = {
         "width": ic["width"], "height": ic["height"], "seed": seed,
         "model": ic.get("model", "flux"), "nologo": "true", "enhance": "false",
-        "negative": cfg["style_def"].get("negative", ""),
+        "negative": cfg["style_def"].get("negative", "text, watermark, logo, blurry"),
     }
     url = POLLINATIONS + urllib.parse.quote(prompt[:1800]) + "?" + urllib.parse.urlencode(q)
     headers = {}
@@ -71,14 +72,20 @@ def _placeholder(cfg, idx, text):
 
 def make_images(cfg, story, outdir: Path, offline=False):
     outdir.mkdir(parents=True, exist_ok=True)
-    seed = random.randint(1, 10_000_000)
-    paths = []
-    for i, scene in enumerate(story["scenes"]):
-        prompt = scene_prompt(cfg, story, scene)
-        img = _placeholder(cfg, i, scene["image_prompt"]) if offline else _fetch(cfg, prompt, seed)
-        p = outdir / f"scene_{i:02d}.png"
-        img.save(p)
-        paths.append(p)
-        if not offline:
-            time.sleep(3)
-    return paths
+    story["seed"] = story.get("seed") or random.randint(1, 10_000_000)
+    return [draw(cfg, story, i, outdir, offline) for i in range(len(story["scenes"]))]
+
+
+def draw(cfg, story, i, outdir: Path, offline=False, fix=None, attempt=0):
+    """Draw scene i. `fix` is the frame-check agent's note; a new seed is used on redraws."""
+    scene = story["scenes"][i]
+    prompt = scene_prompt(cfg, story, scene)
+    if fix:
+        prompt += f". Make sure: {fix}"
+    seed = story["seed"] + attempt * 7919
+    img = _placeholder(cfg, i, scene["image_prompt"]) if offline else _fetch(cfg, prompt, seed)
+    p = outdir / f"scene_{i:02d}.png"
+    img.save(p)
+    if not offline:
+        time.sleep(3)
+    return p

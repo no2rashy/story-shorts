@@ -1,62 +1,86 @@
-name: Review command
+name: Review commands
 
-# Reacts to /post, /skip or /redo comments on a "Review:" issue — only from the repo owner.
+# /post, /skip, /redo on "Review:" issues and /reply on "Replies:" issues. Only the repo owner can trigger it.
 on:
   issue_comment:
     types: [created]
 
 permissions:
-  contents: read
+  contents: write
   issues: write
   actions: write
+
+concurrency: repo-write
 
 jobs:
   review:
     if: >-
       github.event.comment.user.login == github.repository_owner &&
-      contains(github.event.issue.labels.*.name, 'pending-review') &&
-      (startsWith(github.event.comment.body, '/post') ||
-       startsWith(github.event.comment.body, '/skip') ||
-       startsWith(github.event.comment.body, '/redo'))
+      (contains(github.event.issue.labels.*.name, 'pending-review') ||
+       contains(github.event.issue.labels.*.name, 'pending-replies')) &&
+      (startsWith(github.event.comment.body, '/post') || startsWith(github.event.comment.body, '/skip') ||
+       startsWith(github.event.comment.body, '/redo') || startsWith(github.event.comment.body, '/reply'))
     runs-on: ubuntu-latest
     env:
+      GITHUB_TOKEN: ${{ github.token }}
       GH_TOKEN: ${{ github.token }}
+      STATUS_BRANCH: status
       ISSUE: ${{ github.event.issue.number }}
       ISSUE_BODY: ${{ github.event.issue.body }}
       COMMENT: ${{ github.event.comment.body }}
+      UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+      UPLOAD_POST_USER: ${{ secrets.UPLOAD_POST_USER }}
     steps:
       - uses: actions/checkout@v4
 
-      - name: Skip or redo
-        if: ${{ !startsWith(github.event.comment.body, '/post') }}
-        run: |
-          gh label create skipped --color CCCCCC --force
-          gh issue edit "$ISSUE" --remove-label pending-review --add-label skipped
-          gh issue close "$ISSUE" --reason "not planned"
-          if [[ "$COMMENT" == /redo* ]]; then gh workflow run generate.yml; gh issue comment "$ISSUE" --body "Making a new one ⏳"; fi
-
       - uses: actions/setup-python@v5
-        if: ${{ startsWith(github.event.comment.body, '/post') }}
         with:
           python-version: "3.11"
           cache: pip
 
-      - name: Post
-        if: ${{ startsWith(github.event.comment.body, '/post') }}
-        env:
-          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
-          UPLOAD_POST_USER: ${{ secrets.UPLOAD_POST_USER }}
+      - name: Install
+        run: pip install -q -r requirements.txt
+
+      - name: Handle the command
         run: |
-          pip install -q -r requirements.txt
-          ID=$(printf '%s' "$ISSUE_BODY" | grep -oP '(?<=<!-- run:)[0-9-]+')
-          mkdir -p "out/$ID"
-          gh release download "video-$ID" -D "out/$ID"
-          if python run.py post --dir "out/$ID" > result.json; then
-            gh label create posted --color 0E8A16 --force
-            gh issue comment "$ISSUE" --body "Posted ✅"$'\n\n```json\n'"$(head -c 1500 result.json)"$'\n```'
-            gh issue edit "$ISSUE" --remove-label pending-review --add-label posted
-            gh issue close "$ISSUE"
-          else
-            gh issue comment "$ISSUE" --body "Posting failed ❌ — check the Actions log."
-            exit 1
-          fi
+          for l in pending-review pending-replies; do gh label create "$l" --force >/dev/null; done
+          close() { gh label create "$1" --color "$2" --force >/dev/null
+                    gh issue edit "$ISSUE" --remove-label pending-review --remove-label pending-replies --add-label "$1"
+                    gh issue close "$ISSUE" ${3:+--reason "$3"}; }
+          case "$COMMENT" in
+            /skip*)
+              [[ "$ISSUE_BODY" == *"<!-- run:"* ]] && python run.py skip
+              close skipped CCCCCC "not planned" ;;
+            /redo*)
+              python run.py skip
+              close skipped CCCCCC "not planned"
+              gh workflow run daily.yml -f mode=generate
+              gh issue comment "$ISSUE" --body "Making a new one ⏳ (watch it on the dashboard)" ;;
+            /post*)
+              ID=$(printf '%s' "$ISSUE_BODY" | grep -oP '(?<=<!-- run:)[0-9-]+')
+              mkdir -p "out/$ID"
+              gh release download "video-$ID" -D "out/$ID"
+              python run.py post --dir "out/$ID" > result.json
+              WHEN=$(python -c "import json;print(json.load(open('result.json')).get('scheduled_for') or 'now')")
+              gh issue comment "$ISSUE" --body "Scheduled ✅ for **$WHEN** on YouTube + Instagram. Stats in 3 days."
+              close posted 0E8A16 ;;
+            /reply*)
+              printf '%s' "$ISSUE_BODY" > replies_body.md
+              WHICH=$(printf '%s' "$COMMENT" | sed -E 's#^/reply ?##' | head -1)
+              python run.py reply-send --file replies_body.md --which "${WHICH:-all}" > sent.json
+              gh issue comment "$ISSUE" --body "Replies: $(cat sent.json)"$'\n\n'"Instagram ones are posted. YouTube ones: tap the link and paste (YouTube's API needs extra sign-in to reply)."
+              close replied 0E8A16 ;;
+          esac
+
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "story-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/
+          git commit -m "review: ${COMMENT%% *} #$ISSUE" || exit 0
+          git pull --rebase -q && git push
+
+      - name: Report failure
+        if: failure()
+        run: gh issue comment "$ISSUE" --body "That didn't work ❌ — check the Actions log."

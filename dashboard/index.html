@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Story Shorts · Agent HQ</title>
+<style>
+  :root{
+    --bg:#0b0d12; --card:#141821; --card2:#1a1f2b; --line:#262c3a; --text:#e9ecf3; --mute:#8b93a7;
+    --accent:#ff5a3c; --ok:#35d07f; --run:#ffb23c; --wait:#4da3ff; --bad:#ff4d6d; --idle:#3a4150;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:18px 14px 60px}
+  header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+  h1{font-size:20px;margin:0;letter-spacing:-.01em}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--mute);font-size:13px;margin-top:3px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--card2);white-space:nowrap}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--idle);flex:none}
+  .s-running .dot,.dot.s-running{background:var(--run);box-shadow:0 0 0 0 rgba(255,178,60,.7);animation:pulse 1.4s infinite}
+  .s-done .dot,.dot.s-done{background:var(--ok)}
+  .s-failed .dot,.dot.s-failed{background:var(--bad)}
+  .s-waiting .dot,.dot.s-waiting{background:var(--wait);animation:pulse-b 1.8s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(255,178,60,0)}100%{box-shadow:0 0 0 0 rgba(255,178,60,0)}}
+  @keyframes pulse-b{0%,100%{opacity:1}50%{opacity:.35}}
+  .grid{display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:900px){.grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 10px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+  .stack{display:grid;gap:14px}
+  /* flow */
+  .phase{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em;margin:12px 0 6px 44px}
+  .phase:first-child{margin-top:0}
+  .node{position:relative;display:flex;gap:12px;padding:6px 0}
+  .rail{position:relative;width:32px;flex:none;display:flex;justify-content:center}
+  .rail:before{content:"";position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--line)}
+  .node.first .rail:before{top:18px}.node.last .rail:before{bottom:calc(100% - 18px)}
+  .badge{position:relative;z-index:1;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:15px;background:var(--card2);border:1px solid var(--line)}
+  .node.s-running .badge{border-color:var(--run);box-shadow:0 0 0 3px rgba(255,178,60,.15)}
+  .node.s-done .badge{border-color:rgba(53,208,127,.6)}
+  .node.s-failed .badge{border-color:var(--bad)}
+  .node.s-waiting .badge{border-color:var(--wait)}
+  .nbody{flex:1;min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 11px}
+  .node.s-running .nbody{border-color:rgba(255,178,60,.55)}
+  .node.s-failed .nbody{border-color:rgba(255,77,109,.55)}
+  .ntop{display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .nname{font-weight:650}
+  .nrole{color:var(--mute);font-size:12.5px}
+  .nmeta{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+  .chip{font-size:11px;padding:2px 7px;border-radius:6px;background:#0f1219;color:var(--mute);border:1px solid var(--line)}
+  .chip.claude{color:#f0a37a;border-color:#5a3a2c}
+  .chip.gemini{color:#8fb7ff;border-color:#2b3d63}
+  .chip.err{color:var(--bad);border-color:#5b2633}
+  .loopback{margin:8px 0 0 44px;font-size:12px;color:var(--mute)}
+  /* today */
+  .title{font-size:18px;font-weight:700;margin:2px 0 6px}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13.5px}
+  .kv b{color:var(--mute);font-weight:600}
+  .btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:8px 12px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:650;font-size:13.5px}
+  .btn.ghost{background:var(--card2);border:1px solid var(--line);color:var(--text)}
+  /* lists */
+  .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px}
+  .row:first-of-type{border-top:0}
+  .row .l{min-width:0}
+  .row .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row small{color:var(--mute)}
+  .bar{height:6px;border-radius:4px;background:#0f1219;overflow:hidden;margin-top:5px}
+  .bar i{display:block;height:100%;border-radius:4px}
+  .num{font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}
+  .win{color:var(--ok)}.flop{color:var(--bad)}.normal{color:var(--mute)}
+  .empty{color:var(--mute);font-size:13.5px;padding:6px 0}
+  .brains{display:flex;height:10px;border-radius:6px;overflow:hidden;background:#0f1219;margin:6px 0 8px}
+  .brains i{display:block;height:100%}
+  .legend{display:flex;gap:14px;font-size:12.5px;color:var(--mute);flex-wrap:wrap}
+  .legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:var(--c)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .stat{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+  .stat .v{font-size:19px;font-weight:750;font-variant-numeric:tabular-nums}
+  .stat .k{font-size:11.5px;color:var(--mute)}
+  details.settings{margin-top:18px;color:var(--mute);font-size:13px}
+  details.settings input{width:100%;margin:6px 0;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+  .banner{background:#2a1a14;border:1px solid #5a3022;color:#ffc9b8;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Story Shorts <span>· Agent HQ</span></h1>
+      <div class="sub" id="sub">Loading…</div>
+    </div>
+    <div class="pill" id="runpill"><span class="dot"></span><span>—</span></div>
+  </header>
+  <div class="banner" id="banner"></div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="grid">
+    <section class="card"><h2>Agents <span id="flowcount"></span></h2><div id="flow"></div></section>
+    <div class="stack">
+      <section class="card"><h2>Today's video</h2><div id="today"></div></section>
+      <section class="card"><h2>Results <span>vs your normal</span></h2><div id="results"></div></section>
+      <section class="card"><h2>Who did the thinking</h2><div id="brains"></div></section>
+      <section class="card"><h2>Lessons learned</h2><div id="lessons"></div></section>
+      <section class="card"><h2>Hook bank</h2><div id="hooks"></div></section>
+      <section class="card"><h2>Outliers this week</h2><div id="outliers"></div></section>
+    </div>
+  </div>
+
+  <details class="settings">
+    <summary>Settings</summary>
+    <p>Repo (owner/name) and, for a private repo, a fine-grained GitHub token with read-only <b>Contents</b> access. Saved only in this browser.</p>
+    <input id="repoIn" placeholder="no2rashy/story-shorts">
+    <input id="tokIn" placeholder="github_pat_… (only for private repos)" type="password">
+    <button class="btn ghost" id="saveBtn">Save</button>
+  </details>
+</div>
+
+<script>
+const FLOW = [
+  {phase: "6am · learn"},
+  {id:"analytics", name:"Analytics agent", role:"Views, likes, saves, shares after 3 days", icon:"📊"},
+  {id:"lesson", name:"Lesson agent", role:"Writes one lesson per post", icon:"📝"},
+  {id:"reply", name:"Reply agent", role:"Drafts replies in your voice", icon:"💬"},
+  {phase: "research"},
+  {id:"research", name:"Research agent", role:"Finds Shorts doing 5×+ their normal", icon:"🔎"},
+  {id:"hook", name:"Hook agent", role:"Saves how each winner starts", icon:"🪝"},
+  {id:"strategy", name:"Strategy agent", role:"Picks today's topic, hook and style", icon:"🧭"},
+  {phase: "make"},
+  {id:"script", name:"Script agent", role:"Writes with a hook that won", icon:"✍️"},
+  {id:"video", name:"Video agent", role:"Frames, voice, captions, music", icon:"🎬"},
+  {id:"frame_check", name:"Frame check", role:"Redraws broken frames", icon:"🧐"},
+  {id:"cover", name:"Cover + caption", role:"Best frame, written caption", icon:"🖼"},
+  {phase: "ship"},
+  {id:"review", name:"You", role:"Comment /post on the review issue", icon:"👤"},
+  {id:"post", name:"Post", role:"Scheduled for 7pm · YouTube + Instagram", icon:"🚀"},
+];
+
+const DEMO = {
+  status: {run:{id:"demo",state:"running",started:new Date(Date.now()-6*60e3).toISOString(),title:""},
+    agents:{analytics:{state:"done",secs:4.1,provider:null,note:"1 post measured"},lesson:{state:"done",provider:"claude",note:"1 new lesson"},
+      reply:{state:"done",secs:6.3,provider:"claude",note:"3 drafts"},research:{state:"done",secs:9.8},hook:{state:"done",secs:14.2,provider:"claude"},
+      strategy:{state:"done",secs:11.0,provider:"claude"},script:{state:"done",secs:21.4,provider:"gemini"},video:{state:"running",note:"drawing frames"},
+      frame_check:{state:"idle"},cover:{state:"idle"},review:{state:"idle"},post:{state:"done",note:"scheduled 2026-12-16T19:00"}},
+    runs:[{id:"r2",state:"done",took:642,title:"The Parrot Who Told Everyone",brains:[{task:"hooks",provider:"claude"},{task:"strategy",provider:"claude"},{task:"script",provider:"claude"},{task:"frame_check",provider:"claude"},{task:"cover",provider:"claude"}]},
+          {id:"r1",state:"done",took:701,title:"The Lighthouse That Wouldn't Turn Off",brains:[{task:"hooks",provider:"claude"},{task:"strategy",provider:"claude"},{task:"script",provider:"gemini"},{task:"frame_check",provider:"gemini"},{task:"cover",provider:"claude"}]}]},
+  strategy:{theme:"a funny misunderstanding that spirals",angle:"a parrot repeats the wrong secret at a wedding",hook_pattern:"Broken routine",style:"animated_film",why:"mystery + broken routine won 2.4× last week"},
+  content:[{title:"The Lighthouse That Wouldn't Turn Off",scheduled_for:"2026-12-13T19:00:00+00:00",multiple:2.4,verdict:"win",stats:{youtube:{views:18200},instagram:{views:9400}}},
+           {title:"The Cat Who Stole the Moon",scheduled_for:"2026-12-11T19:00:00+00:00",multiple:0.4,verdict:"flop",stats:{youtube:{views:2100}}},
+           {title:"Grandpa's Last Tomato",scheduled_for:"2026-12-09T19:00:00+00:00",multiple:1.1,verdict:"normal",stats:{youtube:{views:5400},instagram:{views:3100}}},
+           {title:"The Parrot Who Told Everyone",scheduled_for:"2026-12-16T19:00:00+00:00",status:"scheduled"}],
+  lessons:"- 2026-12-16 · Win 2.4x · The Lighthouse That Wouldn't Turn Off: Opening on a broken 40-year routine hooked viewers; reuse rule-then-break openers.\n- 2026-12-14 · Flop 0.4x · The Cat Who Stole the Moon: Slow scenic first line lost viewers; open on the strange event itself.",
+  hooks:[{pattern:"Broken routine",example:"Every night for 40 years it switched off. Then it didn't.",uses:3,wins:2},{pattern:"Direct challenge",example:"You won't guess why this dog waits here.",uses:1,wins:0},{pattern:"Impossible object",example:"The vending machine only sold one thing: tomorrow.",uses:0,wins:0}],
+  outliers:{outliers:[{id:"x",title:"Every night it turned off. Then it didn't.",channel:"Tiny Ink",views:412000,multiple:34},{id:"y",title:"The dog that waits at platform 9",channel:"Paper Tales",views:96000,multiple:12}],scanned:280,updated:new Date().toISOString()},
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+"M" : n >= 1e3 ? (n/1e3).toFixed(1)+"K" : String(n ?? 0);
+const ago = iso => { if(!iso) return ""; const s=(Date.now()-new Date(iso))/1e3; return s<60?"just now":s<3600?Math.round(s/60)+"m ago":s<86400?Math.round(s/3600)+"h ago":Math.round(s/86400)+"d ago"; };
+const views = st => Object.values(st||{}).reduce((a,m)=>a+(+m.views||0),0);
+
+// ---------- data source ----------
+const params = new URLSearchParams(location.search);
+const saved = JSON.parse(localStorage.getItem("ssdash") || "{}");
+function repoGuess(){
+  if (params.get("repo")) return params.get("repo");
+  if (saved.repo) return saved.repo;
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/);
+  if (m) return m[1] + "/" + (location.pathname.split("/").filter(Boolean)[0] || "");
+  return "";
+}
+const REPO = repoGuess(), TOKEN = saved.token || "";
+const LOCAL = !REPO && (location.protocol === "file:" || ["localhost","127.0.0.1"].includes(location.hostname));
+$("repoIn").value = REPO; $("tokIn").value = TOKEN;
+$("saveBtn").onclick = () => { localStorage.setItem("ssdash", JSON.stringify({repo:$("repoIn").value.trim(), token:$("tokIn").value.trim()})); location.reload(); };
+
+async function get(file, ref){
+  if (LOCAL) { const r = await fetch("../data/"+file+"?t="+Date.now()); if(!r.ok) throw new Error(file); return file.endsWith(".md") ? r.text() : r.json(); }
+  const h = {Accept:"application/vnd.github.raw+json"}; if (TOKEN) h.Authorization = "Bearer "+TOKEN;
+  const r = await fetch(`https://api.github.com/repos/${REPO}/contents/data/${file}${ref?`?ref=${ref}`:""}`, {headers:h, cache:"no-store"});
+  if (!r.ok) throw new Error(file+" "+r.status);
+  return file.endsWith(".md") ? r.text() : r.json();
+}
+const soft = p => p.catch(() => null);
+
+// GitHub allows 60 unauthenticated requests/hour, so: status every tick, the rest only every 10 min.
+let cache = null, cacheAt = 0;
+async function load(){
+  if (params.get("demo") || (!REPO && !LOCAL)) return {...DEMO, demo:true};
+  const status = await soft(get("status.json","status")) || await soft(get("status.json"));
+  if (!status) throw new Error("no status yet");
+  if (!cache || Date.now() - cacheAt > 10*60e3 || (cache.lastRun !== status.run?.state)) {
+    const [strategy, content, lessons, hooks, outliers] = await Promise.all(
+      ["strategy.json","content_map.json","lessons.md","hooks.json","outliers.json"].map(f => soft(get(f))));
+    cache = {strategy, content, lessons, hooks, outliers, lastRun: status.run?.state}; cacheAt = Date.now();
+  }
+  return {...cache, status};
+}
+
+// ---------- render ----------
+function render(d){
+  const S = d.status || {}, A = S.agents || {}, run = S.run || {};
+  const running = run.state === "running";
+  $("runpill").className = "pill s-" + (running ? "running" : run.state === "failed" ? "failed" : "done");
+  $("runpill").lastElementChild.textContent = running ? "Running" : run.state === "failed" ? "Last run failed" : "Idle";
+  $("sub").textContent = (d.demo ? "Demo data · " : "") + (running ? `Started ${ago(run.started)}` : run.ended ? `Last run ${ago(run.ended)}${run.took?` · took ${Math.round(run.took/60)}m`:""}` : "No runs yet") + (REPO ? ` · ${REPO}` : "");
+  if (d.demo && !params.get("demo")) { $("banner").style.display="block"; $("banner").textContent="Showing demo data. Open Settings and enter your repo to see the real thing."; }
+
+  // headline stats
+  const posts = (d.content||[]).filter(p=>p.title);
+  const measured = posts.filter(p=>p.stats);
+  const total = measured.reduce((a,p)=>a+views(p.stats),0);
+  const wins = measured.filter(p=>p.verdict==="win").length;
+  $("stats").innerHTML = [["Posts",posts.length],["Views",fmt(total)],["Wins",`${wins}/${measured.length}`]]
+    .map(([k,v])=>`<div class="stat"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
+
+  // flow
+  let html = "", items = FLOW.filter(f=>f.id), n = 0, done = 0;
+  FLOW.forEach((f,i) => {
+    if (f.phase) { html += `<div class="phase">${esc(f.phase)}</div>`; return; }
+    const a = A[f.id] || {state:"idle"}; n++; if (a.state==="done") done++;
+    const chips = [];
+    if (a.provider) chips.push(`<span class="chip ${a.provider}">${a.provider === "claude" ? "Claude" : a.provider === "gemini" ? "Gemini" : esc(a.provider)}</span>`);
+    if (a.secs != null && a.state !== "running") chips.push(`<span class="chip">${a.secs < 60 ? a.secs+"s" : Math.round(a.secs/60)+"m"}</span>`);
+    if (a.state === "running" && a.started) chips.push(`<span class="chip">${ago(a.started)}</span>`);
+    if (a.note) chips.push(`<span class="chip">${esc(a.note)}</span>`);
+    if (a.error) chips.push(`<span class="chip err">${esc(a.error.slice(0,90))}</span>`);
+    const label = {idle:"Idle",running:"Working",done:"Done",failed:"Failed",waiting:"Waiting on you"}[a.state] || a.state;
+    html += `<div class="node s-${a.state} ${n===1?"first":""} ${n===items.length?"last":""}">
+      <div class="rail"><div class="badge">${f.icon}</div></div>
+      <div class="nbody"><div class="ntop"><div class="nname">${esc(f.name)}</div><span class="pill s-${a.state}"><span class="dot"></span>${label}</span></div>
+      <div class="nrole">${esc(f.role)}</div>${chips.length?`<div class="nmeta">${chips.join("")}</div>`:""}</div></div>`;
+  });
+  html += `<div class="loopback">↺ 3 days later the analytics agent measures it, and the loop starts again.</div>`;
+  $("flow").innerHTML = html; $("flowcount").textContent = `${done}/${n} done`;
+
+  // today
+  const st = d.strategy, waiting = A.review?.state === "waiting";
+  const base = REPO ? `https://github.com/${REPO}` : "#";
+  $("today").innerHTML = st ? `<div class="title">${esc((waiting && A.review?.note) || run.title || st.angle || "In progress")}</div>
+    <div class="kv"><b>Theme</b><span>${esc(st.theme)}</span><b>Angle</b><span>${esc(st.angle)}</span>
+    <b>Hook</b><span>${esc(st.hook_pattern || "free")}</span><b>Style</b><span>${esc(st.style)}</span><b>Why</b><span>${esc(st.why)}</span></div>
+    <div class="btns"><a class="btn" href="${base}/issues?q=is%3Aopen+label%3Apending-review">${waiting ? "Review it now" : "Review issues"}</a>
+    <a class="btn ghost" href="${base}/releases">Videos</a><a class="btn ghost" href="${base}/actions">Runs</a></div>`
+    : `<div class="empty">The strategy agent hasn't picked one yet.</div>`;
+
+  // results
+  const rows = posts.slice().reverse().slice(0,8).map(p => {
+    if (!p.stats) return `<div class="row"><div class="l"><div class="t">${esc(p.title)}</div><small>scheduled ${esc((p.scheduled_for||"").slice(0,10))} · measuring after 3 days</small></div><div class="num normal">…</div></div>`;
+    const m = +p.multiple || 0, w = Math.min(100, m/3*100), c = p.verdict==="win"?"var(--ok)":p.verdict==="flop"?"var(--bad)":"var(--mute)";
+    return `<div class="row"><div class="l" style="flex:1"><div class="t">${esc(p.title)}</div><small>${fmt(views(p.stats))} views · ${esc((p.scheduled_for||"").slice(0,10))}</small>
+      <div class="bar"><i style="width:${w}%;background:${c}"></i></div></div><div class="num ${p.verdict}">${m.toFixed(1)}×</div></div>`;
+  });
+  $("results").innerHTML = rows.join("") || `<div class="empty">Nothing posted yet.</div>`;
+
+  // brains
+  const calls = (S.runs||[]).flatMap(r => r.brains||[]);
+  const cnt = calls.reduce((a,c)=>(a[c.provider]=(a[c.provider]||0)+1,a),{});
+  const tot = calls.length || 1, cl = cnt.claude||0, ge = cnt.gemini||0;
+  $("brains").innerHTML = calls.length ? `<div class="brains"><i style="width:${cl/tot*100}%;background:#f0a37a"></i><i style="width:${ge/tot*100}%;background:#8fb7ff"></i></div>
+    <div class="legend"><span style="--c:#f0a37a">Claude (your plan) ${cl}</span><span style="--c:#8fb7ff">Gemini (free backup) ${ge}</span></div>
+    <div class="sub" style="margin-top:8px">Across the last ${(S.runs||[]).length} runs · ${Math.round(cl/tot*100)}% on Claude</div>` : `<div class="empty">No AI calls logged yet.</div>`;
+
+  // lessons
+  const ls = (d.lessons||"").split("\n").filter(l=>l.startsWith("- ")).reverse().slice(0,8);
+  $("lessons").innerHTML = ls.map(l => { const m = l.match(/^- (\S+) · (\w+) ([\d.]+)x · (.*?): (.*)$/);
+      return m ? `<div class="row"><div class="l"><div>${esc(m[5])}</div><small>${esc(m[4])} · ${esc(m[1])}</small></div><div class="num ${m[2].toLowerCase()}">${m[3]}×</div></div>` : `<div class="row">${esc(l.slice(2))}</div>`; }).join("")
+    || `<div class="empty">First lessons land 3 days after the first post.</div>`;
+
+  // hooks
+  const hk = (d.hooks||[]).slice().sort((a,b)=>(b.wins||0)-(a.wins||0)||(b.uses||0)-(a.uses||0)).slice(0,8);
+  $("hooks").innerHTML = hk.map(h=>`<div class="row"><div class="l"><div><b>${esc(h.pattern)}</b></div><small>"${esc(h.example)}"</small></div><div class="num">${h.wins||0}/${h.uses||0}</div></div>`).join("")
+    || `<div class="empty">Fills up after the first research run.</div>`;
+
+  // outliers
+  const od = d.outliers || {}, ol = (od.outliers||[]).slice(0,6);
+  $("outliers").innerHTML = ol.map(o=>`<div class="row"><div class="l"><div class="t"><a href="https://youtube.com/shorts/${esc(o.id)}" target="_blank" rel="noopener">${esc(o.title)}</a></div><small>${esc(o.channel)} · ${fmt(o.views)} views</small></div><div class="num win">${o.multiple}×</div></div>`).join("")
+    + (od.scanned ? `<div class="sub">Scanned ${od.scanned} Shorts · ${ago(od.updated)}</div>` : "") || `<div class="empty">No research yet.</div>`;
+
+  return running;
+}
+
+async function tick(){
+  let running = false;
+  try { running = render(await load()); }
+  catch(e){ $("sub").textContent = "Couldn't load data: " + e.message; $("banner").style.display="block";
+    $("banner").textContent = "No data yet. Run the workflow once, or check the repo/token in Settings. Add ?demo=1 to the URL to preview."; }
+  setTimeout(tick, running ? (TOKEN ? 30e3 : 90e3) : 5*60e3);   // poll faster while agents are working
+}
+tick();
+</script>
+</body>
+</html>

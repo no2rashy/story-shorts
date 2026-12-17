@@ -1,36 +1,36 @@
 # NOTES — shared memory for every AI working on this repo
 
-Read this first. Claude (chat or Claude Code), Gemini or ChatGPT: update the "Status" and "Log" sections when you change something. Keep it short.
+Read this first. Claude (chat or Claude Code), Gemini or ChatGPT: update "Status" and "Log" when you change something. Keep it short.
 
 ## What this is
-Free replica of Toon Pilot. Every day GitHub Actions writes an original short story, draws it, narrates it, renders a vertical video, and opens a GitHub issue for review. Owner comments `/post`, `/skip` or `/redo`.
+A replica of the "Instagram content agent" workflow: research → hook bank → strategy → script → video → frame check → cover → human approval → 7pm post → 3-day analytics → lesson → back into strategy. Plus reply drafts. Built to learn how it works and to use Yassin's Claude Pro plan, not to make money.
 
-## Who does what
-| Job | Tool | Cost |
-|---|---|---|
-| Change the code | Claude (chat or Claude Code), only when asked | Claude plan |
-| Write the daily story | Gemini API, free key (`pipeline/story.py`) | $0 |
-| Images | Pollinations, free (`pipeline/images.py`) | $0 |
-| Voice | Kokoro, open-source, commercial OK (`pipeline/voice.py`) | $0 |
-| Edit and captions | OpenCV + ffmpeg (`pipeline/render.py`) | $0 |
-| Scheduling | GitHub Actions cron (`.github/workflows/generate.yml`) | $0 |
-| Posting | Upload-Post API (`pipeline/post.py`) | $0 for 10 uploads/mo |
-
-No AI talks to another AI at runtime. This file is the hand-off.
+## Architecture
+- `run.py`: the orchestrator (`daily`, `generate`, `post`, `reply-send`, `skip`)
+- `pipeline/llm.py`: the brain. `claude -p` on the Pro plan (CLAUDE_CODE_OAUTH_TOKEN), falling back to the Gemini free key, or `--offline` canned answers
+- `pipeline/agents.py`: research, hooks, strategy, frame_check, cover, analytics, lesson, draft_replies, send_replies
+- `pipeline/story.py`: script agent · `images.py`: Pollinations · `voice.py`: Kokoro · `render.py`: OpenCV + ffmpeg
+- `pipeline/uploadpost.py`: posting, scheduling, status, stats, Instagram comments · `youtube.py`: Data API (read-only)
+- `pipeline/status.py`: agent states for the dashboard, pushed live to the `status` branch
+- `data/`: shared memory between agents (see README table)
+- `dashboard/index.html`: static page reading `data/` through the GitHub API
+- `.github/workflows/daily.yml` runs at 6am; `review.yml` handles `/post`, `/skip`, `/redo`, `/reply`
 
 ## Rules
 - Settings live in `config.yaml` and `styles/`. Don't hardcode.
-- Keep the human review step: it protects YouTube monetisation (the "inauthentic content" rules).
+- Keep the human approval step (protects YouTube monetisation under the "inauthentic content" rules).
 - No real brands, games, characters or people in prompts.
-- Test offline before pushing: `python run.py generate --offline`
+- Agents talk through `data/` files, never live chat. That keeps usage low.
+- Test before pushing: `python run.py daily --offline`
 
 ## Status
-- v1 built and tested offline (Dec 2026). Not yet run with real keys.
+- v2 built Dec 2026: full agent loop + dashboard, tested offline with mocked APIs. Not yet run with real keys.
+- Not yet verified with real keys: Kokoro on CI, Pollinations output, the exact shapes of Upload-Post status and analytics responses (the parsing is defensive).
 
 ## Ideas / next
-- Direct YouTube Data API upload (skips the Upload-Post quota).
-- Recurring mascot character to build a series identity.
-- Weekly stats pull to see which themes perform.
+- Direct YouTube Data API OAuth so YouTube replies and uploads skip Upload-Post limits.
+- Weekly "channel report" issue written by the lesson agent.
+- Recurring mascot for series identity.
 
 ## Log
-- 2026-12-17: v1 created in Claude chat.
+- 2026-12-17: v1 (pipeline) and v2 (agents, scheduling, analytics, lessons, replies, dashboard) built in Claude chat.
