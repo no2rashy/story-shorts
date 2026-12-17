@@ -85,7 +85,9 @@
    "provider": "claude"
   },
   "review": {
-   "state": "idle"
+   "state": "waiting",
+   "note": "The Sock That Came Back Every Morning",
+   "started": "2026-12-17T05:59:27+00:00"
   },
   "post": {
    "state": "idle"
