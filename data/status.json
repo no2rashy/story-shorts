@@ -40,8 +40,8 @@
    "provider": null
   },
   "strategy": {
-   "state": "done",
-   "started": "2026-12-17T05:08:06+00:00",
+   "state": "running",
+   "started": "2026-12-17T05:19:13+00:00",
    "note": "",
    "error": null,
    "ended": "2026-12-17T05:08:10+00:00",
