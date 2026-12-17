@@ -198,28 +198,9 @@
   }
  ],
  "run": {
-  "id": "20261217-054921",
+  "id": "20261217-055514",
   "kind": "daily",
-  "started": "2026-12-17T05:49:21+00:00",
-  "state": "failed",
-  "ended": "2026-12-17T05:52:32+00:00",
-  "brains": [
-   {
-    "task": "strategy",
-    "provider": "claude"
-   },
-   {
-    "task": "script",
-    "provider": "claude"
-   },
-   {
-    "task": "frame_check",
-    "provider": "claude"
-   },
-   {
-    "task": "frame_check",
-    "provider": "claude"
-   }
-  ]
+  "started": "2026-12-17T05:55:14+00:00",
+  "state": "running"
  }
 }
