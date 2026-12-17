@@ -14,11 +14,15 @@ GEN = "https://gen.pollinations.ai/image/"         # needs a free key from enter
 
 
 def scene_prompt(cfg, story, scene):
-    looks = "; ".join(f"{c['name']}: {c['look']}" for c in story.get("characters", []))
+    # only describe characters who are actually in this scene (otherwise they appear everywhere)
+    text = scene["image_prompt"].lower()
+    chars = [c for c in story.get("characters", []) if c.get("name", "").split()[-1].lower().strip(".") in text
+             or c.get("name", "").lower() in text]
+    looks = "; ".join(f"{c['name']}: {c['look']}" for c in chars)
     style = cfg["styles"].get(story.get("style"), cfg["style_def"])
     parts = [style["prompt_prefix"], scene["image_prompt"]]
     if looks:
-        parts.append(f"Characters: {looks}")
+        parts.append(f"Characters in this shot (no one else): {looks}")
     return ". ".join(parts)
 
 
