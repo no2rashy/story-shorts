@@ -58,12 +58,12 @@
    "provider": "claude"
   },
   "video": {
-   "state": "running",
+   "state": "failed",
    "started": "2026-12-17T04:49:58+00:00",
    "note": "drawing frames",
-   "error": null,
-   "ended": "2026-12-17T04:47:20+00:00",
-   "secs": 19.3
+   "error": "RuntimeError: Pollinations didn't return an image: legacy 503 application/json; charset=utf-8 {\"status\":503,\"success\":false,\"error\":{\"code\":\"SERVICE_UNAVAILABLE\",\"message\":\"The Classic API is at its limit right now | legacy 503 application/json; charset=utf-8 {\"status\":503,\"success\":false,\"error\":{\"",
+   "ended": "2026-12-17T05:00:46+00:00",
+   "secs": 648.1
   },
   "frame_check": {
    "state": "idle"
