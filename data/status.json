@@ -76,8 +76,8 @@
    "provider": "claude"
   },
   "cover": {
-   "state": "done",
-   "started": "2026-12-17T05:59:16+00:00",
+   "state": "running",
+   "started": "2026-12-17T12:21:56+00:00",
    "note": "",
    "error": null,
    "ended": "2026-12-17T05:59:25+00:00",
