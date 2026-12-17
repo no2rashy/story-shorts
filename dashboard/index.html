@@ -143,10 +143,10 @@ const FLOW = [
 const DEMO = {
   status: {run:{id:"demo",state:"running",started:new Date(Date.now()-6*60e3).toISOString(),title:""},
     agents:{analytics:{state:"done",secs:4.1,provider:null,note:"1 post measured"},lesson:{state:"done",provider:"claude",note:"1 new lesson"},
-      reply:{state:"done",secs:6.3,provider:"claude",note:"3 drafts"},research:{state:"done",secs:9.8},hook:{state:"done",secs:14.2,provider:"codex"},
+      reply:{state:"done",secs:6.3,provider:"claude",note:"3 drafts"},research:{state:"done",secs:9.8},hook:{state:"done",secs:14.2,provider:"claude"},
       strategy:{state:"done",secs:11.0,provider:"claude"},script:{state:"done",secs:21.4,provider:"gemini"},video:{state:"running",note:"drawing frames"},
       frame_check:{state:"idle"},cover:{state:"idle"},review:{state:"idle"},post:{state:"done",note:"scheduled 2026-12-16T19:00"}},
-    runs:[{id:"r2",state:"done",took:642,title:"The Parrot Who Told Everyone",brains:[{task:"hooks",provider:"codex"},{task:"strategy",provider:"claude"},{task:"script",provider:"claude"},{task:"frame_check",provider:"claude"},{task:"cover",provider:"claude"}]},
+    runs:[{id:"r2",state:"done",took:642,title:"The Parrot Who Told Everyone",brains:[{task:"hooks",provider:"claude"},{task:"strategy",provider:"claude"},{task:"script",provider:"claude"},{task:"frame_check",provider:"claude"},{task:"cover",provider:"claude"}]},
           {id:"r1",state:"done",took:701,title:"The Lighthouse That Wouldn't Turn Off",brains:[{task:"hooks",provider:"claude"},{task:"strategy",provider:"claude"},{task:"script",provider:"gemini"},{task:"frame_check",provider:"gemini"},{task:"cover",provider:"claude"}]}]},
   strategy:{theme:"a funny misunderstanding that spirals",angle:"a parrot repeats the wrong secret at a wedding",hook_pattern:"Broken routine",style:"animated_film",why:"mystery + broken routine won 2.4× last week"},
   content:[{title:"The Lighthouse That Wouldn't Turn Off",scheduled_for:"2026-12-13T19:00:00+00:00",multiple:2.4,verdict:"win",stats:{youtube:{views:18200},instagram:{views:9400}}},
@@ -262,8 +262,8 @@ function render(d){
   const calls = (S.runs||[]).flatMap(r => r.brains||[]);
   const cnt = calls.reduce((a,c)=>(a[c.provider]=(a[c.provider]||0)+1,a),{});
   const tot = calls.length || 1, cl = cnt.claude||0, ge = cnt.gemini||0, cx = cnt.codex||0;
-  $("brains").innerHTML = calls.length ? `<div class="brains"><i style="width:${cl/tot*100}%;background:#f0a37a"></i><i style="width:${cx/tot*100}%;background:#7fe0c0"></i><i style="width:${ge/tot*100}%;background:#8fb7ff"></i></div>
-    <div class="legend"><span style="--c:#f0a37a">Claude (your plan) ${cl}</span><span style="--c:#7fe0c0">ChatGPT (your plan) ${cx}</span><span style="--c:#8fb7ff">Gemini (free backup) ${ge}</span></div>
+  $("brains").innerHTML = calls.length ? `<div class="brains"><i style="width:${cl/tot*100}%;background:#f0a37a"></i><i style="width:${ge/tot*100}%;background:#8fb7ff"></i></div>
+    <div class="legend"><span style="--c:#f0a37a">Claude (your plan) ${cl}</span><span style="--c:#8fb7ff">Gemini (free backup) ${ge}</span></div>
     <div class="sub" style="margin-top:8px">Across the last ${(S.runs||[]).length} runs · ${Math.round(cl/tot*100)}% on Claude</div>` : `<div class="empty">No AI calls logged yet.</div>`;
 
   // lessons
