@@ -1,0 +1,62 @@
+name: Review command
+
+# Reacts to /post, /skip or /redo comments on a "Review:" issue — only from the repo owner.
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  issues: write
+  actions: write
+
+jobs:
+  review:
+    if: >-
+      github.event.comment.user.login == github.repository_owner &&
+      contains(github.event.issue.labels.*.name, 'pending-review') &&
+      (startsWith(github.event.comment.body, '/post') ||
+       startsWith(github.event.comment.body, '/skip') ||
+       startsWith(github.event.comment.body, '/redo'))
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+      ISSUE_BODY: ${{ github.event.issue.body }}
+      COMMENT: ${{ github.event.comment.body }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Skip or redo
+        if: ${{ !startsWith(github.event.comment.body, '/post') }}
+        run: |
+          gh label create skipped --color CCCCCC --force
+          gh issue edit "$ISSUE" --remove-label pending-review --add-label skipped
+          gh issue close "$ISSUE" --reason "not planned"
+          if [[ "$COMMENT" == /redo* ]]; then gh workflow run generate.yml; gh issue comment "$ISSUE" --body "Making a new one ⏳"; fi
+
+      - uses: actions/setup-python@v5
+        if: ${{ startsWith(github.event.comment.body, '/post') }}
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Post
+        if: ${{ startsWith(github.event.comment.body, '/post') }}
+        env:
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+          UPLOAD_POST_USER: ${{ secrets.UPLOAD_POST_USER }}
+        run: |
+          pip install -q -r requirements.txt
+          ID=$(printf '%s' "$ISSUE_BODY" | grep -oP '(?<=<!-- run:)[0-9-]+')
+          mkdir -p "out/$ID"
+          gh release download "video-$ID" -D "out/$ID"
+          if python run.py post --dir "out/$ID" > result.json; then
+            gh label create posted --color 0E8A16 --force
+            gh issue comment "$ISSUE" --body "Posted ✅"$'\n\n```json\n'"$(head -c 1500 result.json)"$'\n```'
+            gh issue edit "$ISSUE" --remove-label pending-review --add-label posted
+            gh issue close "$ISSUE"
+          else
+            gh issue comment "$ISSUE" --body "Posting failed ❌ — check the Actions log."
+            exit 1
+          fi

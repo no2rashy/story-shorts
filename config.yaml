@@ -1,0 +1,49 @@
+# story-shorts config — edit this, not the code.
+
+channel:
+  name: "Tiny Tales"            # shows up in the prompt so stories feel like one series
+  language: "English"
+  # Topics Gemini picks from. Mix them so the channel doesn't look mass-produced.
+  themes:
+    - "a small act of kindness with an unexpected payoff"
+    - "a mystery in an ordinary place with a clever twist"
+    - "a funny misunderstanding that spirals"
+    - "an underdog who wins in a surprising way"
+    - "a spooky-but-wholesome night story"
+    - "a moral lesson told like a fable with animals"
+  # Optional recurring character. Leave empty to get new characters each time.
+  recurring_character: ""       # e.g. "Momo, a small orange fox with a blue scarf"
+
+story:
+  target_seconds: 50            # 45-60s works for Shorts and Reels
+  scenes: 7                     # one image per scene
+  words_per_minute: 165         # used to size the script
+
+style: "2d_cartoon"             # file name in styles/ (2d_cartoon, animated_film, blocky_toy)
+
+llm:
+  provider: "gemini"            # free Gemini API key from aistudio.google.com
+  model: "gemini-flash-latest"  # change if Google renames models
+
+images:
+  provider: "pollinations"      # free, no key needed (token optional for higher limits)
+  model: "flux"
+  width: 1080
+  height: 1920
+
+voice:
+  provider: "kokoro"            # open-source, commercial use OK, runs on CPU
+  voice: "af_heart"             # other options: am_michael, bf_emma, bm_george, af_bella
+  speed: 1.05
+
+video:
+  fps: 30
+  captions: true
+  caption_words: 3              # words on screen at once
+  caption_highlight: "&H0000E1FF&"   # ASS colour (BGR): yellow
+  music_volume: 0.12            # 0 to turn off; drop mp3s into music/
+
+posting:
+  provider: "upload_post"       # or "none" to just download from GitHub and post yourself
+  platforms: ["youtube", "instagram"]
+  youtube_privacy: "public"     # "private" while testing

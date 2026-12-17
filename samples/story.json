@@ -1,0 +1,26 @@
+{
+  "title": "The Lighthouse That Wouldn't Turn Off",
+  "theme": "a mystery in an ordinary place with a clever twist",
+  "characters": [
+    {"name": "Nia", "look": "10-year-old girl, curly black hair in a yellow headband, green raincoat, red boots"},
+    {"name": "Mr. Hale", "look": "old lighthouse keeper, white beard, navy wool sweater, round glasses"}
+  ],
+  "scenes": [
+    {"narration": "Every night for forty years, the old lighthouse switched off at midnight. Then one night, it didn't.",
+     "image_prompt": "a tall white lighthouse on a rocky cliff at night, beam blazing across a dark stormy sea, wide low angle"},
+    {"narration": "Nia saw it from her window and grabbed her raincoat. Something was wrong.",
+     "image_prompt": "Nia at a bedroom window at night, face lit by a distant lighthouse beam, determined look, close-up"},
+    {"narration": "She ran up the hill, past the broken gate, and pushed open the heavy door.",
+     "image_prompt": "Nia running up a windy grassy hill toward the lighthouse door in the rain, dynamic side view"},
+    {"narration": "Inside, Mr. Hale was asleep in his chair. The switch was jammed, and the lamp was getting hotter.",
+     "image_prompt": "Mr. Hale asleep in an armchair in a cosy round lighthouse room, a glowing lamp machine behind him, Nia in the doorway"},
+    {"narration": "Nia pulled and pulled. It wouldn't move. Then she heard it. A horn, out in the fog.",
+     "image_prompt": "Nia straining to pull a big brass lever, steam around the machine, warm orange light, medium shot"},
+    {"narration": "A fishing boat, lost in the storm, was steering straight for the light. The only safe way home.",
+     "image_prompt": "a small red fishing boat in a stormy sea at night following a bright lighthouse beam, wide shot"},
+    {"narration": "Nia let go of the switch. Mr. Hale opened one eye and smiled. Who do you think jammed it?",
+     "image_prompt": "Mr. Hale winking with a small smile in his armchair, Nia looking at him surprised, warm lamp light"}
+  ],
+  "description": "Some lights stay on for a reason. Did you guess the twist?",
+  "hashtags": ["#shorts", "#story", "#animation", "#mystery", "#storytime"]
+}

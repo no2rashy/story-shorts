@@ -1,0 +1,6 @@
+name: Animated film
+prompt_prefix: >-
+  3D animated feature film still, soft global illumination, cinematic lighting,
+  big expressive eyes, rich textures, shallow depth of field, vertical frame,
+  subject centred, no text, no watermark
+negative: "text, letters, watermark, logo, signature, blurry, extra limbs, deformed hands"

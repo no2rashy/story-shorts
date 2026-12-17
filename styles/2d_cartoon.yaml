@@ -1,0 +1,6 @@
+name: 2D cartoon
+prompt_prefix: >-
+  flat 2D cartoon illustration, bold clean outlines, soft cel shading,
+  warm saturated colours, expressive characters, simple storybook background,
+  vertical composition, subject centred, high detail, no text, no watermark
+negative: "text, letters, watermark, logo, signature, blurry, extra limbs, deformed hands"

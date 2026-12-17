@@ -1,0 +1,7 @@
+name: Blocky toy world
+# Original blocky look — don't name real games or brands in prompts.
+prompt_prefix: >-
+  blocky low-poly 3D toy world, chunky cube-shaped characters with simple faces,
+  bright plastic colours, playful game-like lighting, vertical frame,
+  subject centred, no text, no watermark, no logos
+negative: "text, letters, watermark, logo, brand, signature, blurry"
