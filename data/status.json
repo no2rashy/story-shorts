@@ -87,6 +87,31 @@
  },
  "runs": [
   {
+   "id": "20261217-054921",
+   "kind": "daily",
+   "started": "2026-12-17T05:49:21+00:00",
+   "state": "failed",
+   "ended": "2026-12-17T05:52:32+00:00",
+   "brains": [
+    {
+     "task": "strategy",
+     "provider": "claude"
+    },
+    {
+     "task": "script",
+     "provider": "claude"
+    },
+    {
+     "task": "frame_check",
+     "provider": "claude"
+    },
+    {
+     "task": "frame_check",
+     "provider": "claude"
+    }
+   ]
+  },
+  {
    "id": "20261217-051911",
    "kind": "daily",
    "started": "2026-12-17T05:19:11+00:00",
@@ -176,6 +201,25 @@
   "id": "20261217-054921",
   "kind": "daily",
   "started": "2026-12-17T05:49:21+00:00",
-  "state": "running"
+  "state": "failed",
+  "ended": "2026-12-17T05:52:32+00:00",
+  "brains": [
+   {
+    "task": "strategy",
+    "provider": "claude"
+   },
+   {
+    "task": "script",
+    "provider": "claude"
+   },
+   {
+    "task": "frame_check",
+    "provider": "claude"
+   },
+   {
+    "task": "frame_check",
+    "provider": "claude"
+   }
+  ]
  }
 }
