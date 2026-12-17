@@ -56,6 +56,12 @@ jobs:
           path: ~/.cache/huggingface
           key: kokoro-v1
 
+      - name: Check Claude login
+        run: |
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then echo "::warning::CLAUDE_CODE_OAUTH_TOKEN secret is empty"; exit 0; fi
+          echo "token length: ${#CLAUDE_CODE_OAUTH_TOKEN}, starts with: ${CLAUDE_CODE_OAUTH_TOKEN:0:13}"
+          claude -p "Reply with the word ok" --output-format json --max-turns 1 | head -c 600 || true
+
       - name: Run the agents
         run: python run.py ${{ inputs.mode == 'generate' && 'generate' || 'daily' }}
 

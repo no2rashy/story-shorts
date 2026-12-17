@@ -122,4 +122,5 @@ def ask_json(cfg, task, prompt, images=None, offline=False):
                 return out
             except (LLMError, json.JSONDecodeError, KeyError, subprocess.TimeoutExpired, requests.RequestException) as e:
                 errors.append(f"{name}#{attempt + 1}: {e}")
+                print(f"  [{task}] {name} failed, trying next: {str(e)[:300]}")
     raise LLMError(f"{task}: every provider failed -> " + " | ".join(errors))
