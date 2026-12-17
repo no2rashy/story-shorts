@@ -1,0 +1,117 @@
+{
+  "agents": {
+    "analytics": {
+      "state": "done",
+      "started": "2026-12-17T04:32:07+00:00",
+      "note": "",
+      "error": null,
+      "ended": "2026-12-17T04:32:09+00:00",
+      "secs": 1.9,
+      "provider": null
+    },
+    "lesson": {
+      "state": "idle",
+      "note": "nothing to measure yet"
+    },
+    "reply": {
+      "state": "done",
+      "started": "2026-12-17T04:32:13+00:00",
+      "note": "",
+      "error": null,
+      "ended": "2026-12-17T04:32:15+00:00",
+      "secs": 2.0,
+      "provider": null
+    },
+    "research": {
+      "state": "failed",
+      "started": "2026-12-17T04:32:17+00:00",
+      "note": "",
+      "error": "RuntimeError: YOUTUBE_API_KEY is not set",
+      "ended": "2026-12-17T04:32:19+00:00",
+      "secs": 2.2
+    },
+    "hook": {
+      "state": "done",
+      "started": "2026-12-17T04:32:21+00:00",
+      "note": "",
+      "error": null,
+      "ended": "2026-12-17T04:32:23+00:00",
+      "secs": 1.9,
+      "provider": null
+    },
+    "strategy": {
+      "state": "done",
+      "started": "2026-12-17T04:32:24+00:00",
+      "note": "",
+      "error": null,
+      "ended": "2026-12-17T04:33:20+00:00",
+      "secs": 55.8,
+      "provider": "gemini"
+    },
+    "script": {
+      "state": "done",
+      "started": "2026-12-17T04:33:22+00:00",
+      "note": "",
+      "error": null,
+      "ended": "2026-12-17T04:36:54+00:00",
+      "secs": 211.9,
+      "provider": "gemini"
+    },
+    "video": {
+      "state": "failed",
+      "started": "2026-12-17T04:36:56+00:00",
+      "note": "drawing frames",
+      "error": "RuntimeError: Pollinations didn't return an image",
+      "ended": "2026-12-17T04:39:39+00:00",
+      "secs": 163.6
+    },
+    "frame_check": {
+      "state": "idle"
+    },
+    "cover": {
+      "state": "idle"
+    },
+    "review": {
+      "state": "idle"
+    },
+    "post": {
+      "state": "idle"
+    }
+  },
+  "runs": [
+    {
+      "id": "20261217-043204",
+      "kind": "daily",
+      "started": "2026-12-17T04:32:04+00:00",
+      "state": "failed",
+      "ended": "2026-12-17T04:39:41+00:00",
+      "brains": [
+        {
+          "task": "strategy",
+          "provider": "gemini"
+        },
+        {
+          "task": "script",
+          "provider": "gemini"
+        }
+      ]
+    }
+  ],
+  "run": {
+    "id": "20261217-043204",
+    "kind": "daily",
+    "started": "2026-12-17T04:32:04+00:00",
+    "state": "failed",
+    "ended": "2026-12-17T04:39:41+00:00",
+    "brains": [
+      {
+        "task": "strategy",
+        "provider": "gemini"
+      },
+      {
+        "task": "script",
+        "provider": "gemini"
+      }
+    ]
+  }
+}
