@@ -2,11 +2,11 @@
   "agents": {
     "analytics": {
       "state": "done",
-      "started": "2026-12-17T04:32:07+00:00",
+      "started": "2026-12-17T12:15:48+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-17T04:32:09+00:00",
-      "secs": 1.9,
+      "ended": "2026-12-17T12:15:50+00:00",
+      "secs": 1.8,
       "provider": null
     },
     "lesson": {
@@ -15,85 +15,117 @@
     },
     "reply": {
       "state": "done",
-      "started": "2026-12-17T04:32:13+00:00",
+      "started": "2026-12-17T12:15:53+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-17T04:32:15+00:00",
-      "secs": 2.0,
+      "ended": "2026-12-17T12:15:55+00:00",
+      "secs": 1.6,
       "provider": null
     },
     "research": {
       "state": "failed",
-      "started": "2026-12-17T04:32:17+00:00",
+      "started": "2026-12-17T12:15:57+00:00",
       "note": "",
       "error": "RuntimeError: YOUTUBE_API_KEY is not set",
-      "ended": "2026-12-17T04:32:19+00:00",
-      "secs": 2.2
+      "ended": "2026-12-17T12:15:59+00:00",
+      "secs": 1.8
     },
     "hook": {
       "state": "done",
-      "started": "2026-12-17T04:32:21+00:00",
+      "started": "2026-12-17T12:16:00+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-17T04:32:23+00:00",
-      "secs": 1.9,
+      "ended": "2026-12-17T12:16:02+00:00",
+      "secs": 1.8,
       "provider": null
     },
     "strategy": {
       "state": "done",
-      "started": "2026-12-17T05:55:16+00:00",
+      "started": "2026-12-17T12:16:04+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-17T05:55:21+00:00",
-      "secs": 4.9,
+      "ended": "2026-12-17T12:16:08+00:00",
+      "secs": 3.9,
       "provider": "claude"
     },
     "script": {
       "state": "done",
-      "started": "2026-12-17T05:55:23+00:00",
+      "started": "2026-12-17T12:16:09+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-17T05:55:36+00:00",
-      "secs": 13.4,
-      "provider": "claude"
+      "ended": "2026-12-17T12:17:29+00:00",
+      "secs": 79.7,
+      "provider": "gemini"
     },
     "video": {
       "state": "done",
-      "started": "2026-12-17T05:58:31+00:00",
+      "started": "2026-12-17T12:20:47+00:00",
       "note": "voice, captions, music",
       "error": null,
-      "ended": "2026-12-17T05:59:14+00:00",
-      "secs": 43.3,
+      "ended": "2026-12-17T12:21:54+00:00",
+      "secs": 66.8,
       "provider": null
     },
     "frame_check": {
       "state": "done",
-      "started": "2026-12-17T05:56:33+00:00",
+      "started": "2026-12-17T12:18:34+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-17T05:58:29+00:00",
-      "secs": 116.3,
+      "ended": "2026-12-17T12:20:46+00:00",
+      "secs": 131.7,
       "provider": "claude"
     },
     "cover": {
       "state": "done",
-      "started": "2026-12-17T05:59:16+00:00",
+      "started": "2026-12-17T12:21:56+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-17T05:59:25+00:00",
-      "secs": 9.3,
+      "ended": "2026-12-17T12:22:05+00:00",
+      "secs": 9.2,
       "provider": "claude"
     },
     "review": {
       "state": "waiting",
-      "note": "The Sock That Came Back Every Morning",
-      "started": "2026-12-17T05:59:27+00:00"
+      "note": "The Quills That Kept Them Safe",
+      "started": "2026-12-17T12:22:07+00:00"
     },
     "post": {
       "state": "idle"
     }
   },
   "runs": [
+    {
+      "id": "20261217-121546",
+      "kind": "daily",
+      "started": "2026-12-17T12:15:46+00:00",
+      "state": "done",
+      "ended": "2026-12-17T12:22:08+00:00",
+      "title": "The Quills That Kept Them Safe",
+      "seconds": 47.6,
+      "took": 381,
+      "brains": [
+        {
+          "task": "strategy",
+          "provider": "claude"
+        },
+        {
+          "task": "script",
+          "provider": "gemini"
+        },
+        {
+          "task": "frame_check",
+          "provider": "claude"
+        },
+        {
+          "task": "frame_check",
+          "provider": "claude"
+        },
+        {
+          "task": "cover",
+          "provider": "claude"
+        }
+      ]
+    },
     {
       "id": "20261217-055514",
       "kind": "daily",
@@ -238,14 +270,14 @@
     }
   ],
   "run": {
-    "id": "20261217-055514",
+    "id": "20261217-121546",
     "kind": "daily",
-    "started": "2026-12-17T05:55:14+00:00",
+    "started": "2026-12-17T12:15:46+00:00",
     "state": "done",
-    "ended": "2026-12-17T05:59:29+00:00",
-    "title": "The Sock That Came Back Every Morning",
-    "seconds": 45.5,
-    "took": 253,
+    "ended": "2026-12-17T12:22:08+00:00",
+    "title": "The Quills That Kept Them Safe",
+    "seconds": 47.6,
+    "took": 381,
     "brains": [
       {
         "task": "strategy",
@@ -253,7 +285,7 @@
       },
       {
         "task": "script",
-        "provider": "claude"
+        "provider": "gemini"
       },
       {
         "task": "frame_check",
