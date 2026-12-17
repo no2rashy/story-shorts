@@ -49,7 +49,10 @@
    "provider": "gemini"
   },
   "script": {
-   "state": "idle"
+   "state": "running",
+   "started": "2026-12-17T04:33:22+00:00",
+   "note": "",
+   "error": null
   },
   "video": {
    "state": "idle"
