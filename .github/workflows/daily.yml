@@ -47,8 +47,8 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng fonts-dejavu-core jq
           npm install -g @anthropic-ai/claude-code
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -r requirements.txt "kokoro>=0.9"
+          pip install "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt "kokoro==0.9.4" "transformers<5" "torch==2.6.0" --extra-index-url https://download.pytorch.org/whl/cpu
 
       - name: Cache voice model
         uses: actions/cache@v4
