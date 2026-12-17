@@ -98,20 +98,9 @@
   }
  ],
  "run": {
-  "id": "20261217-043204",
+  "id": "20261217-044213",
   "kind": "daily",
-  "started": "2026-12-17T04:32:04+00:00",
-  "state": "failed",
-  "ended": "2026-12-17T04:39:41+00:00",
-  "brains": [
-   {
-    "task": "strategy",
-    "provider": "gemini"
-   },
-   {
-    "task": "script",
-    "provider": "gemini"
-   }
-  ]
+  "started": "2026-12-17T04:42:13+00:00",
+  "state": "running"
  }
 }
