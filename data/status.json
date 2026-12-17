@@ -10,7 +10,8 @@
    "provider": null
   },
   "lesson": {
-   "state": "idle"
+   "state": "idle",
+   "note": "nothing to measure yet"
   },
   "reply": {
    "state": "idle"
