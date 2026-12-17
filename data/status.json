@@ -67,7 +67,10 @@
    "provider": null
   },
   "frame_check": {
-   "state": "idle"
+   "state": "running",
+   "started": "2026-12-17T05:50:28+00:00",
+   "note": "",
+   "error": null
   },
   "cover": {
    "state": "idle"
