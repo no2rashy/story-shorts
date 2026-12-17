@@ -1,0 +1,47 @@
+{
+ "agents": {
+  "analytics": {
+   "state": "idle"
+  },
+  "lesson": {
+   "state": "idle"
+  },
+  "reply": {
+   "state": "idle"
+  },
+  "research": {
+   "state": "idle"
+  },
+  "hook": {
+   "state": "idle"
+  },
+  "strategy": {
+   "state": "idle"
+  },
+  "script": {
+   "state": "idle"
+  },
+  "video": {
+   "state": "idle"
+  },
+  "frame_check": {
+   "state": "idle"
+  },
+  "cover": {
+   "state": "idle"
+  },
+  "review": {
+   "state": "idle"
+  },
+  "post": {
+   "state": "idle"
+  }
+ },
+ "runs": [],
+ "run": {
+  "id": "20261217-043204",
+  "kind": "daily",
+  "started": "2026-12-17T04:32:04+00:00",
+  "state": "running"
+ }
+}
