@@ -58,12 +58,12 @@
    "provider": "claude"
   },
   "video": {
-   "state": "running",
+   "state": "failed",
    "started": "2026-12-17T05:19:38+00:00",
    "note": "drawing frames",
-   "error": null,
-   "ended": "2026-12-17T05:16:38+00:00",
-   "secs": 490.9
+   "error": "RuntimeError: Pollinations didn't return an image: gen 402 application/json {\"success\":false,\"error\":{\"message\":\"This key has $0.0000 left. This request needs $0.0020 available. Raise the key budget (https://enter.pollinations.ai/edit-key?id=VTHomwH5ai6PAhPE3qB5RAt2115WRMnp&r | legacy 503 applicatio",
+   "ended": "2026-12-17T05:27:49+00:00",
+   "secs": 491.6
   },
   "frame_check": {
    "state": "idle"
