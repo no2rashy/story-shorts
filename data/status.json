@@ -132,20 +132,9 @@
   }
  ],
  "run": {
-  "id": "20261217-044936",
+  "id": "20261217-050804",
   "kind": "daily",
-  "started": "2026-12-17T04:49:36+00:00",
-  "state": "failed",
-  "ended": "2026-12-17T05:00:48+00:00",
-  "brains": [
-   {
-    "task": "strategy",
-    "provider": "claude"
-   },
-   {
-    "task": "script",
-    "provider": "claude"
-   }
-  ]
+  "started": "2026-12-17T05:08:04+00:00",
+  "state": "running"
  }
 }
