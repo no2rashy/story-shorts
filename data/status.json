@@ -23,7 +23,10 @@
    "provider": null
   },
   "research": {
-   "state": "idle"
+   "state": "running",
+   "started": "2026-12-17T04:32:17+00:00",
+   "note": "",
+   "error": null
   },
   "hook": {
    "state": "idle"
