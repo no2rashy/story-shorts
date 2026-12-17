@@ -40,7 +40,10 @@
    "provider": null
   },
   "strategy": {
-   "state": "idle"
+   "state": "running",
+   "started": "2026-12-17T04:32:24+00:00",
+   "note": "",
+   "error": null
   },
   "script": {
    "state": "idle"
