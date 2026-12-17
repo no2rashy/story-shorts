@@ -24,8 +24,7 @@ Use the new Gmail for every account below.
 | 5 | YouTube channel on the new Gmail | youtube.com → Create channel | – |
 | 6 | Instagram account switched to **Professional → Creator** | Instagram app → Settings → Account type | – |
 | 7 | Upload-Post: sign up, create a profile, connect YouTube and Instagram, copy the API key | upload-post.com | `UPLOAD_POST_API_KEY` + `UPLOAD_POST_USER` (the profile name) |
-| 8 | Optional, ChatGPT as a third brain: on your Mac run `npm i -g @openai/codex`, then `codex login` (sign in with ChatGPT), then copy the contents of `~/.codex/auth.json`. To let the workflow save refreshed logins, also add a fine-grained PAT with **Secrets: read/write** on this repo. | Terminal | `CODEX_AUTH_JSON` (+ optional `SECRETS_PAT`) |
-| 9 | Optional: Pollinations token for higher image limits | enter.pollinations.ai | `POLLINATIONS_TOKEN` |
+| 8 | Optional: Pollinations token for higher image limits | enter.pollinations.ai | `POLLINATIONS_TOKEN` |
 
 Add secrets in the repo under **Settings → Secrets and variables → Actions → New repository secret**.
 
@@ -77,7 +76,6 @@ open dashboard/index.html          # reads ../data/
 
 ## Limits worth knowing
 
-- **ChatGPT:** handles the hook, lesson and reply jobs when `CODEX_AUTH_JSON` is set. Without it those jobs fall back to Claude. Keep the repo **private** if you use it, because `auth.json` is a login.
 - **Claude:** about 7 calls a day on Sonnet. If the plan's limit is hit, Gemini takes over automatically, and the dashboard shows which brain did what.
 - **Upload-Post free:** 10 uploads a month, 10 comment replies a day, and no TikTok.
 - **GitHub Actions:** 2,000 free minutes a month on private repos. Each daily run takes about 15.

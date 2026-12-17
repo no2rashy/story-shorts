@@ -46,7 +46,7 @@ jobs:
       - name: Install tools
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng fonts-dejavu-core jq
-          npm install -g @anthropic-ai/claude-code @openai/codex
+          npm install -g @anthropic-ai/claude-code
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements.txt "kokoro>=0.9"
 
@@ -56,24 +56,8 @@ jobs:
           path: ~/.cache/huggingface
           key: kokoro-v1
 
-      - name: ChatGPT login (optional)
-        env:
-          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
-        run: |
-          [ -n "$CODEX_AUTH_JSON" ] || { echo "No CODEX_AUTH_JSON secret: ChatGPT routes will be skipped"; exit 0; }
-          mkdir -p ~/.codex && printf '%s' "$CODEX_AUTH_JSON" > ~/.codex/auth.json && chmod 600 ~/.codex/auth.json
-          echo 'cli_auth_credentials_store = "file"' > ~/.codex/config.toml
-
       - name: Run the agents
         run: python run.py ${{ inputs.mode == 'generate' && 'generate' || 'daily' }}
-
-      - name: Save refreshed ChatGPT login (needs SECRETS_PAT)
-        if: always()
-        env:
-          SECRETS_PAT: ${{ secrets.SECRETS_PAT }}
-        run: |
-          [ -n "$SECRETS_PAT" ] && [ -f ~/.codex/auth.json ] || exit 0
-          GH_TOKEN="$SECRETS_PAT" gh secret set CODEX_AUTH_JSON < ~/.codex/auth.json
 
       - name: Open the review issue
         run: |
