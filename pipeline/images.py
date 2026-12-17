@@ -24,14 +24,19 @@ def scene_prompt(cfg, story, scene):
 
 def _fetch(cfg, prompt, seed):
     ic = cfg["images"]
-    q = {"width": ic["width"], "height": ic["height"], "seed": seed,
-         "model": ic.get("model", "flux"), "nologo": "true", "enhance": "false"}
+    model = ic.get("model", "flux")
+    neg = cfg["style_def"].get("negative", "")
     token = "".join((os.environ.get("POLLINATIONS_TOKEN") or "").split())
     path = urllib.parse.quote(prompt[:1500])
     routes = []
-    if token:
-        routes.append(("gen", GEN + path + "?" + urllib.parse.urlencode(q), {"Authorization": f"Bearer {token}"}, 3))
-    routes.append(("legacy", LEGACY + path + "?" + urllib.parse.urlencode(q), {}, 48))  # free cap: 1 image / 45s
+    if token:  # new API: key required; 9:16 at a size the free models handle well
+        q = {"model": model, "width": 768, "height": 1344, "seed": seed}
+        if neg and model in ("flux", "zimage"):
+            q["negative_prompt"] = neg
+        routes.append(("gen", GEN + path + "?" + urllib.parse.urlencode(q), {"Authorization": f"Bearer {token}"}, 2))
+    # classic free API: max 768x768 area, 1 image / 45s
+    q = {"width": 576, "height": 1024, "seed": seed}
+    routes.append(("legacy", LEGACY + path + "?" + urllib.parse.urlencode(q), {}, 48))
     errors = []
     for name, url, headers, gap in routes:
         for attempt in range(4):
@@ -40,14 +45,18 @@ def _fetch(cfg, prompt, seed):
                 ct = r.headers.get("content-type", "")
                 if r.ok and ct.startswith("image") and len(r.content) > 20_000:
                     time.sleep(gap)
-                    return Image.open(io.BytesIO(r.content)).convert("RGB")
-                errors.append(f"{name} {r.status_code} {ct} {r.text[:120] if not ct.startswith('image') else len(r.content)}")
-                if r.status_code in (401, 402, 403):
+                    img = Image.open(io.BytesIO(r.content)).convert("RGB")
+                    return img.resize((ic["width"], ic["height"]), Image.LANCZOS)  # renderer expects full size
+                err = f"{name} {r.status_code} {ct} {r.text[:200] if not ct.startswith('image') else len(r.content)}"
+                errors.append(err)
+                print("  [image] " + err)
+                if r.status_code in (400, 401, 402, 403):
                     break  # needs a key / out of credit: try the next route
             except requests.RequestException as ex:
                 errors.append(f"{name} {type(ex).__name__}")
+                print(f"  [image] {name} {type(ex).__name__}: {str(ex)[:150]}")
             time.sleep(gap * (attempt + 1))
-    raise RuntimeError("Pollinations didn't return an image: " + " | ".join(errors[-4:]))
+    raise RuntimeError("Pollinations didn't return an image: " + " | ".join(errors[:2] + errors[-2:]))
 
 
 def _placeholder(cfg, idx, text):
