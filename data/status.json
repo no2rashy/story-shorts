@@ -40,12 +40,12 @@
    "provider": null
   },
   "strategy": {
-   "state": "running",
+   "state": "done",
    "started": "2026-12-17T04:42:14+00:00",
    "note": "",
    "error": null,
-   "ended": "2026-12-17T04:33:20+00:00",
-   "secs": 55.8,
+   "ended": "2026-12-17T04:43:51+00:00",
+   "secs": 96.8,
    "provider": "gemini"
   },
   "script": {
