@@ -95,6 +95,38 @@
  },
  "runs": [
   {
+   "id": "20261217-121546",
+   "kind": "daily",
+   "started": "2026-12-17T12:15:46+00:00",
+   "state": "done",
+   "ended": "2026-12-17T12:22:08+00:00",
+   "title": "The Quills That Kept Them Safe",
+   "seconds": 47.6,
+   "took": 381,
+   "brains": [
+    {
+     "task": "strategy",
+     "provider": "claude"
+    },
+    {
+     "task": "script",
+     "provider": "gemini"
+    },
+    {
+     "task": "frame_check",
+     "provider": "claude"
+    },
+    {
+     "task": "frame_check",
+     "provider": "claude"
+    },
+    {
+     "task": "cover",
+     "provider": "claude"
+    }
+   ]
+  },
+  {
    "id": "20261217-055514",
    "kind": "daily",
    "started": "2026-12-17T05:55:14+00:00",
@@ -241,6 +273,32 @@
   "id": "20261217-121546",
   "kind": "daily",
   "started": "2026-12-17T12:15:46+00:00",
-  "state": "running"
+  "state": "done",
+  "ended": "2026-12-17T12:22:08+00:00",
+  "title": "The Quills That Kept Them Safe",
+  "seconds": 47.6,
+  "took": 381,
+  "brains": [
+   {
+    "task": "strategy",
+    "provider": "claude"
+   },
+   {
+    "task": "script",
+    "provider": "gemini"
+   },
+   {
+    "task": "frame_check",
+    "provider": "claude"
+   },
+   {
+    "task": "frame_check",
+    "provider": "claude"
+   },
+   {
+    "task": "cover",
+    "provider": "claude"
+   }
+  ]
  }
 }
