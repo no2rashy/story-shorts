@@ -40,12 +40,12 @@
    "provider": null
   },
   "strategy": {
-   "state": "running",
+   "state": "done",
    "started": "2026-12-17T05:55:16+00:00",
    "note": "",
    "error": null,
-   "ended": "2026-12-17T05:49:27+00:00",
-   "secs": 3.9,
+   "ended": "2026-12-17T05:55:21+00:00",
+   "secs": 4.9,
    "provider": "claude"
   },
   "script": {
