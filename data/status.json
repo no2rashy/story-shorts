@@ -41,29 +41,29 @@
     },
     "strategy": {
       "state": "done",
-      "started": "2026-12-17T04:49:38+00:00",
+      "started": "2026-12-17T05:08:06+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-17T04:49:42+00:00",
-      "secs": 4.6,
+      "ended": "2026-12-17T05:08:10+00:00",
+      "secs": 4.2,
       "provider": "claude"
     },
     "script": {
       "state": "done",
-      "started": "2026-12-17T04:49:44+00:00",
+      "started": "2026-12-17T05:08:12+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-17T04:49:56+00:00",
-      "secs": 12.1,
+      "ended": "2026-12-17T05:08:26+00:00",
+      "secs": 14.3,
       "provider": "claude"
     },
     "video": {
       "state": "failed",
-      "started": "2026-12-17T04:49:58+00:00",
+      "started": "2026-12-17T05:08:28+00:00",
       "note": "drawing frames",
       "error": "RuntimeError: Pollinations didn't return an image: legacy 503 application/json; charset=utf-8 {\"status\":503,\"success\":false,\"error\":{\"code\":\"SERVICE_UNAVAILABLE\",\"message\":\"The Classic API is at its limit right now | legacy 503 application/json; charset=utf-8 {\"status\":503,\"success\":false,\"error\":{\"",
-      "ended": "2026-12-17T05:00:46+00:00",
-      "secs": 648.1
+      "ended": "2026-12-17T05:16:38+00:00",
+      "secs": 490.9
     },
     "frame_check": {
       "state": "idle"
@@ -79,6 +79,23 @@
     }
   },
   "runs": [
+    {
+      "id": "20261217-050804",
+      "kind": "daily",
+      "started": "2026-12-17T05:08:04+00:00",
+      "state": "failed",
+      "ended": "2026-12-17T05:16:40+00:00",
+      "brains": [
+        {
+          "task": "strategy",
+          "provider": "claude"
+        },
+        {
+          "task": "script",
+          "provider": "claude"
+        }
+      ]
+    },
     {
       "id": "20261217-044936",
       "kind": "daily",
@@ -132,11 +149,11 @@
     }
   ],
   "run": {
-    "id": "20261217-044936",
+    "id": "20261217-050804",
     "kind": "daily",
-    "started": "2026-12-17T04:49:36+00:00",
+    "started": "2026-12-17T05:08:04+00:00",
     "state": "failed",
-    "ended": "2026-12-17T05:00:48+00:00",
+    "ended": "2026-12-17T05:16:40+00:00",
     "brains": [
       {
         "task": "strategy",
