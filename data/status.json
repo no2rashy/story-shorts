@@ -78,11 +78,40 @@
    "state": "idle"
   }
  },
- "runs": [],
+ "runs": [
+  {
+   "id": "20261217-043204",
+   "kind": "daily",
+   "started": "2026-12-17T04:32:04+00:00",
+   "state": "failed",
+   "ended": "2026-12-17T04:39:41+00:00",
+   "brains": [
+    {
+     "task": "strategy",
+     "provider": "gemini"
+    },
+    {
+     "task": "script",
+     "provider": "gemini"
+    }
+   ]
+  }
+ ],
  "run": {
   "id": "20261217-043204",
   "kind": "daily",
   "started": "2026-12-17T04:32:04+00:00",
-  "state": "running"
+  "state": "failed",
+  "ended": "2026-12-17T04:39:41+00:00",
+  "brains": [
+   {
+    "task": "strategy",
+    "provider": "gemini"
+   },
+   {
+    "task": "script",
+    "provider": "gemini"
+   }
+  ]
  }
 }
