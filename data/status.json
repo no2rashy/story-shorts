@@ -58,10 +58,10 @@
    "provider": "claude"
   },
   "video": {
-   "state": "failed",
-   "started": "2026-12-17T05:52:19+00:00",
-   "note": "voice, captions, music",
-   "error": "AttributeError: module 'torch.jit' has no attribute 'script'",
+   "state": "running",
+   "started": "2026-12-17T05:55:38+00:00",
+   "note": "drawing frames",
+   "error": null,
    "ended": "2026-12-17T05:52:30+00:00",
    "secs": 11.4,
    "provider": null
