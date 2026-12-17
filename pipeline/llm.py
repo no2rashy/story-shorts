@@ -98,7 +98,26 @@ def _gemini(cfg, prompt, images):
     raise LLMError("gemini rate-limited")
 
 
-PROVIDERS = {"claude": _claude, "gemini": _gemini}
+def _codex(cfg, prompt, images):
+    """ChatGPT plan via Codex CLI (`codex exec`), auth from ~/.codex/auth.json. Text-only here."""
+    if images:
+        raise LLMError("codex route is text-only")
+    home = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
+    if not shutil.which("codex") or not (home / "auth.json").exists():
+        raise LLMError("codex not set up")
+    out = Path("/tmp/codex_last.txt")
+    out.unlink(missing_ok=True)
+    cmd = ["codex", "exec", "--skip-git-repo-check", "--sandbox", "read-only", "--output-last-message", str(out)]
+    if cfg["llm"].get("codex_model"):
+        cmd += ["-m", cfg["llm"]["codex_model"]]
+    r = subprocess.run(cmd + [prompt + "\n\nReply with JSON only: no prose, no code fences."],
+                       capture_output=True, text=True, timeout=600)
+    if r.returncode != 0 or not out.exists():
+        raise LLMError(f"codex exit {r.returncode}: {(r.stderr or r.stdout)[-300:]}")
+    return out.read_text()
+
+
+PROVIDERS = {"claude": _claude, "gemini": _gemini, "codex": _codex}
 USAGE_LOG = []  # which provider answered each task — printed in the run summary
 
 
@@ -107,11 +126,15 @@ def ask_json(cfg, task, prompt, images=None, offline=False):
         from .offline import answer
         USAGE_LOG.append((task, "offline"))
         return answer(task, prompt)
-    first = cfg["llm"].get("provider", "claude")
-    order = [first] + [p for p in cfg["llm"].get("fallback", ["gemini"]) if p != first]
+    route = (cfg["llm"].get("routes") or {}).get(task)
+    if route:
+        order = list(dict.fromkeys(route))
+    else:
+        first = cfg["llm"].get("provider", "claude")
+        order = [first] + [p for p in cfg["llm"].get("fallback", ["gemini"]) if p != first]
     errors = []
     for name in order:
-        for attempt in range(1 if name == "claude" else 2):  # a Claude error is usually the usage limit: go straight to Gemini
+        for attempt in range(1 if name in ("claude", "codex") else 2):  # a Claude error is usually the usage limit: go straight to Gemini
             try:
                 out = extract_json(PROVIDERS[name](cfg, prompt, images or []))
                 USAGE_LOG.append((task, name))

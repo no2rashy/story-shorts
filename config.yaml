@@ -24,6 +24,17 @@ llm:                            # the "brain" for every agent
   claude_model: "sonnet"        # sonnet = good + light on usage; "opus" for max quality
   fallback: ["gemini"]          # used if Claude is out of usage or errors
   gemini_model: "gemini-flash-latest"
+  codex_model: ""               # blank = Codex default; uses your ChatGPT plan
+  # Per-agent brain order. Light text jobs go to ChatGPT first; Claude keeps the
+  # creative + image-checking work. A provider that isn't set up is skipped.
+  routes:
+    hooks:    ["codex", "claude", "gemini"]
+    lesson:   ["codex", "claude", "gemini"]
+    replies:  ["codex", "claude", "gemini"]
+    strategy: ["claude", "codex", "gemini"]
+    script:   ["claude", "codex", "gemini"]
+    frame_check: ["claude", "gemini"]   # needs vision
+    cover:       ["claude", "gemini"]
 
 research:                       # research agent (YouTube Data API, free key)
   channels: []                  # YouTube handles of story-Shorts channels to study, e.g. "@somechannel"

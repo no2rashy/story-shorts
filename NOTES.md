@@ -7,7 +7,7 @@ A replica of the "Instagram content agent" workflow: research → hook bank → 
 
 ## Architecture
 - `run.py`: the orchestrator (`daily`, `generate`, `post`, `reply-send`, `skip`)
-- `pipeline/llm.py`: the brain. `claude -p` on the Pro plan (CLAUDE_CODE_OAUTH_TOKEN), falling back to the Gemini free key, or `--offline` canned answers
+- `pipeline/llm.py`: the brain. Per-agent `llm.routes` in config: ChatGPT (Codex CLI on the ChatGPT plan) does hooks, lessons and replies; Claude does strategy, script, frame check and cover; Gemini is the backup. `claude -p` on the Pro plan (CLAUDE_CODE_OAUTH_TOKEN), falling back to the Gemini free key, or `--offline` canned answers
 - `pipeline/agents.py`: research, hooks, strategy, frame_check, cover, analytics, lesson, draft_replies, send_replies
 - `pipeline/story.py`: script agent · `images.py`: Pollinations · `voice.py`: Kokoro · `render.py`: OpenCV + ffmpeg
 - `pipeline/uploadpost.py`: posting, scheduling, status, stats, Instagram comments · `youtube.py`: Data API (read-only)
@@ -33,4 +33,5 @@ A replica of the "Instagram content agent" workflow: research → hook bank → 
 - Recurring mascot for series identity.
 
 ## Log
+- 2026-12-17: added ChatGPT (Codex CLI) as a third brain with per-agent routing.
 - 2026-12-17: v1 (pipeline) and v2 (agents, scheduling, analytics, lessons, replies, dashboard) built in Claude chat.
