@@ -1,11 +1,11 @@
 {
  "agents": {
   "analytics": {
-   "state": "running",
+   "state": "done",
    "started": "2026-12-18T11:53:50+00:00",
    "note": "",
    "error": null,
-   "ended": "2026-12-17T12:15:50+00:00",
+   "ended": "2026-12-18T11:53:52+00:00",
    "secs": 1.8,
    "provider": null
   },
