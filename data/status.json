@@ -270,35 +270,9 @@
   }
  ],
  "run": {
-  "id": "20261217-121546",
+  "id": "20261218-115348",
   "kind": "daily",
-  "started": "2026-12-17T12:15:46+00:00",
-  "state": "done",
-  "ended": "2026-12-17T12:22:08+00:00",
-  "title": "The Quills That Kept Them Safe",
-  "seconds": 47.6,
-  "took": 381,
-  "brains": [
-   {
-    "task": "strategy",
-    "provider": "claude"
-   },
-   {
-    "task": "script",
-    "provider": "gemini"
-   },
-   {
-    "task": "frame_check",
-    "provider": "claude"
-   },
-   {
-    "task": "frame_check",
-    "provider": "claude"
-   },
-   {
-    "task": "cover",
-    "provider": "claude"
-   }
-  ]
+  "started": "2026-12-18T11:53:48+00:00",
+  "state": "running"
  }
 }
