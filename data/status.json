@@ -302,35 +302,9 @@
   }
  ],
  "run": {
-  "id": "20261218-115348",
+  "id": "20261219-112311",
   "kind": "daily",
-  "started": "2026-12-18T11:53:48+00:00",
-  "state": "done",
-  "ended": "2026-12-18T11:59:32+00:00",
-  "title": "The Hedgehog Who Hoarded the Winter",
-  "seconds": 35.9,
-  "took": 342,
-  "brains": [
-   {
-    "task": "strategy",
-    "provider": "claude"
-   },
-   {
-    "task": "script",
-    "provider": "claude"
-   },
-   {
-    "task": "frame_check",
-    "provider": "claude"
-   },
-   {
-    "task": "frame_check",
-    "provider": "claude"
-   },
-   {
-    "task": "cover",
-    "provider": "claude"
-   }
-  ]
+  "started": "2026-12-19T11:23:11+00:00",
+  "state": "running"
  }
 }
