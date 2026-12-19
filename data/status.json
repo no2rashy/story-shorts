@@ -2,11 +2,11 @@
   "agents": {
     "analytics": {
       "state": "done",
-      "started": "2026-12-18T11:53:50+00:00",
+      "started": "2026-12-19T11:23:13+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-18T11:53:52+00:00",
-      "secs": 1.8,
+      "ended": "2026-12-19T11:23:15+00:00",
+      "secs": 2.0,
       "provider": null
     },
     "lesson": {
@@ -15,85 +15,117 @@
     },
     "reply": {
       "state": "done",
-      "started": "2026-12-18T11:53:55+00:00",
+      "started": "2026-12-19T11:23:18+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-18T11:53:57+00:00",
+      "ended": "2026-12-19T11:23:20+00:00",
       "secs": 1.8,
       "provider": null
     },
     "research": {
       "state": "failed",
-      "started": "2026-12-18T11:53:59+00:00",
+      "started": "2026-12-19T11:23:22+00:00",
       "note": "",
       "error": "RuntimeError: YOUTUBE_API_KEY is not set",
-      "ended": "2026-12-18T11:54:01+00:00",
-      "secs": 2.0
+      "ended": "2026-12-19T11:23:24+00:00",
+      "secs": 1.8
     },
     "hook": {
       "state": "done",
-      "started": "2026-12-18T11:54:03+00:00",
+      "started": "2026-12-19T11:23:26+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-18T11:54:04+00:00",
-      "secs": 1.8,
+      "ended": "2026-12-19T11:23:27+00:00",
+      "secs": 1.7,
       "provider": null
     },
     "strategy": {
       "state": "done",
-      "started": "2026-12-18T11:54:06+00:00",
+      "started": "2026-12-19T11:23:29+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-18T11:54:11+00:00",
-      "secs": 4.5,
+      "ended": "2026-12-19T11:23:34+00:00",
+      "secs": 5.3,
       "provider": "claude"
     },
     "script": {
       "state": "done",
-      "started": "2026-12-18T11:54:12+00:00",
+      "started": "2026-12-19T11:23:36+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-18T11:54:25+00:00",
-      "secs": 12.6,
+      "ended": "2026-12-19T11:23:49+00:00",
+      "secs": 13.0,
       "provider": "claude"
     },
     "video": {
       "state": "done",
-      "started": "2026-12-18T11:58:44+00:00",
+      "started": "2026-12-19T11:26:42+00:00",
       "note": "voice, captions, music",
       "error": null,
-      "ended": "2026-12-18T11:59:19+00:00",
-      "secs": 35.7,
+      "ended": "2026-12-19T11:27:30+00:00",
+      "secs": 47.4,
       "provider": null
     },
     "frame_check": {
       "state": "done",
-      "started": "2026-12-18T11:55:54+00:00",
+      "started": "2026-12-19T11:24:56+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-18T11:58:42+00:00",
-      "secs": 167.3,
+      "ended": "2026-12-19T11:26:40+00:00",
+      "secs": 104.8,
       "provider": "claude"
     },
     "cover": {
       "state": "done",
-      "started": "2026-12-18T11:59:21+00:00",
+      "started": "2026-12-19T11:27:31+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-18T11:59:29+00:00",
-      "secs": 7.6,
+      "ended": "2026-12-19T11:27:41+00:00",
+      "secs": 9.5,
       "provider": "claude"
     },
     "review": {
       "state": "waiting",
-      "note": "The Hedgehog Who Hoarded the Winter",
-      "started": "2026-12-18T11:59:31+00:00"
+      "note": "The 3AM Sock Mystery",
+      "started": "2026-12-19T11:27:43+00:00"
     },
     "post": {
       "state": "idle"
     }
   },
   "runs": [
+    {
+      "id": "20261219-112311",
+      "kind": "daily",
+      "started": "2026-12-19T11:23:11+00:00",
+      "state": "done",
+      "ended": "2026-12-19T11:27:44+00:00",
+      "title": "The 3AM Sock Mystery",
+      "seconds": 35.2,
+      "took": 272,
+      "brains": [
+        {
+          "task": "strategy",
+          "provider": "claude"
+        },
+        {
+          "task": "script",
+          "provider": "claude"
+        },
+        {
+          "task": "frame_check",
+          "provider": "claude"
+        },
+        {
+          "task": "frame_check",
+          "provider": "claude"
+        },
+        {
+          "task": "cover",
+          "provider": "claude"
+        }
+      ]
+    },
     {
       "id": "20261218-115348",
       "kind": "daily",
@@ -302,14 +334,14 @@
     }
   ],
   "run": {
-    "id": "20261218-115348",
+    "id": "20261219-112311",
     "kind": "daily",
-    "started": "2026-12-18T11:53:48+00:00",
+    "started": "2026-12-19T11:23:11+00:00",
     "state": "done",
-    "ended": "2026-12-18T11:59:32+00:00",
-    "title": "The Hedgehog Who Hoarded the Winter",
-    "seconds": 35.9,
-    "took": 342,
+    "ended": "2026-12-19T11:27:44+00:00",
+    "title": "The 3AM Sock Mystery",
+    "seconds": 35.2,
+    "took": 272,
     "brains": [
       {
         "task": "strategy",
