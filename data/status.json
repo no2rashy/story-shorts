@@ -2,11 +2,11 @@
   "agents": {
     "analytics": {
       "state": "done",
-      "started": "2026-12-19T11:23:13+00:00",
+      "started": "2026-12-20T11:30:43+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-19T11:23:15+00:00",
-      "secs": 2.0,
+      "ended": "2026-12-20T11:30:45+00:00",
+      "secs": 1.8,
       "provider": null
     },
     "lesson": {
@@ -15,85 +15,117 @@
     },
     "reply": {
       "state": "done",
-      "started": "2026-12-19T11:23:18+00:00",
+      "started": "2026-12-20T11:30:48+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-19T11:23:20+00:00",
-      "secs": 1.8,
+      "ended": "2026-12-20T11:30:50+00:00",
+      "secs": 1.9,
       "provider": null
     },
     "research": {
       "state": "failed",
-      "started": "2026-12-19T11:23:22+00:00",
+      "started": "2026-12-20T11:30:52+00:00",
       "note": "",
       "error": "RuntimeError: YOUTUBE_API_KEY is not set",
-      "ended": "2026-12-19T11:23:24+00:00",
-      "secs": 1.8
+      "ended": "2026-12-20T11:30:54+00:00",
+      "secs": 1.7
     },
     "hook": {
       "state": "done",
-      "started": "2026-12-19T11:23:26+00:00",
+      "started": "2026-12-20T11:30:55+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-19T11:23:27+00:00",
-      "secs": 1.7,
+      "ended": "2026-12-20T11:30:57+00:00",
+      "secs": 1.8,
       "provider": null
     },
     "strategy": {
       "state": "done",
-      "started": "2026-12-19T11:23:29+00:00",
+      "started": "2026-12-20T11:30:59+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-19T11:23:34+00:00",
-      "secs": 5.3,
-      "provider": "claude"
+      "ended": "2026-12-20T11:35:25+00:00",
+      "secs": 266.5,
+      "provider": "gemini"
     },
     "script": {
       "state": "done",
-      "started": "2026-12-19T11:23:36+00:00",
+      "started": "2026-12-20T11:35:27+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-19T11:23:49+00:00",
-      "secs": 13.0,
-      "provider": "claude"
+      "ended": "2026-12-20T11:40:52+00:00",
+      "secs": 324.8,
+      "provider": "gemini"
     },
     "video": {
       "state": "done",
-      "started": "2026-12-19T11:26:42+00:00",
+      "started": "2026-12-20T11:50:29+00:00",
       "note": "voice, captions, music",
       "error": null,
-      "ended": "2026-12-19T11:27:30+00:00",
-      "secs": 47.4,
+      "ended": "2026-12-20T11:51:14+00:00",
+      "secs": 45.0,
       "provider": null
     },
     "frame_check": {
       "state": "done",
-      "started": "2026-12-19T11:24:56+00:00",
+      "started": "2026-12-20T11:42:06+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-19T11:26:40+00:00",
-      "secs": 104.8,
-      "provider": "claude"
+      "ended": "2026-12-20T11:50:28+00:00",
+      "secs": 501.8,
+      "provider": "gemini"
     },
     "cover": {
       "state": "done",
-      "started": "2026-12-19T11:27:31+00:00",
+      "started": "2026-12-20T11:51:16+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-19T11:27:41+00:00",
-      "secs": 9.5,
-      "provider": "claude"
+      "ended": "2026-12-20T11:56:38+00:00",
+      "secs": 321.9,
+      "provider": "gemini"
     },
     "review": {
       "state": "waiting",
-      "note": "The 3AM Sock Mystery",
-      "started": "2026-12-19T11:27:43+00:00"
+      "note": "The Baker's Golden Crumb",
+      "started": "2026-12-20T11:56:39+00:00"
     },
     "post": {
       "state": "idle"
     }
   },
   "runs": [
+    {
+      "id": "20261220-113041",
+      "kind": "daily",
+      "started": "2026-12-20T11:30:41+00:00",
+      "state": "done",
+      "ended": "2026-12-20T11:56:41+00:00",
+      "title": "The Baker's Golden Crumb",
+      "seconds": 51.4,
+      "took": 1558,
+      "brains": [
+        {
+          "task": "strategy",
+          "provider": "gemini"
+        },
+        {
+          "task": "script",
+          "provider": "gemini"
+        },
+        {
+          "task": "frame_check",
+          "provider": "gemini"
+        },
+        {
+          "task": "frame_check",
+          "provider": "gemini"
+        },
+        {
+          "task": "cover",
+          "provider": "gemini"
+        }
+      ]
+    },
     {
       "id": "20261219-112311",
       "kind": "daily",
@@ -334,34 +366,34 @@
     }
   ],
   "run": {
-    "id": "20261219-112311",
+    "id": "20261220-113041",
     "kind": "daily",
-    "started": "2026-12-19T11:23:11+00:00",
+    "started": "2026-12-20T11:30:41+00:00",
     "state": "done",
-    "ended": "2026-12-19T11:27:44+00:00",
-    "title": "The 3AM Sock Mystery",
-    "seconds": 35.2,
-    "took": 272,
+    "ended": "2026-12-20T11:56:41+00:00",
+    "title": "The Baker's Golden Crumb",
+    "seconds": 51.4,
+    "took": 1558,
     "brains": [
       {
         "task": "strategy",
-        "provider": "claude"
+        "provider": "gemini"
       },
       {
         "task": "script",
-        "provider": "claude"
+        "provider": "gemini"
       },
       {
         "task": "frame_check",
-        "provider": "claude"
+        "provider": "gemini"
       },
       {
         "task": "frame_check",
-        "provider": "claude"
+        "provider": "gemini"
       },
       {
         "task": "cover",
-        "provider": "claude"
+        "provider": "gemini"
       }
     ]
   }
