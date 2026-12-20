@@ -334,35 +334,9 @@
   }
  ],
  "run": {
-  "id": "20261219-112311",
+  "id": "20261220-113041",
   "kind": "daily",
-  "started": "2026-12-19T11:23:11+00:00",
-  "state": "done",
-  "ended": "2026-12-19T11:27:44+00:00",
-  "title": "The 3AM Sock Mystery",
-  "seconds": 35.2,
-  "took": 272,
-  "brains": [
-   {
-    "task": "strategy",
-    "provider": "claude"
-   },
-   {
-    "task": "script",
-    "provider": "claude"
-   },
-   {
-    "task": "frame_check",
-    "provider": "claude"
-   },
-   {
-    "task": "frame_check",
-    "provider": "claude"
-   },
-   {
-    "task": "cover",
-    "provider": "claude"
-   }
-  ]
+  "started": "2026-12-20T11:30:41+00:00",
+  "state": "running"
  }
 }
