@@ -67,13 +67,13 @@
    "provider": null
   },
   "frame_check": {
-   "state": "running",
+   "state": "done",
    "started": "2026-12-20T11:42:06+00:00",
    "note": "",
    "error": null,
-   "ended": "2026-12-19T11:26:40+00:00",
-   "secs": 104.8,
-   "provider": "claude"
+   "ended": "2026-12-20T11:50:28+00:00",
+   "secs": 501.8,
+   "provider": "gemini"
   },
   "cover": {
    "state": "done",
