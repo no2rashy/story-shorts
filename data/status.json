@@ -95,6 +95,38 @@
  },
  "runs": [
   {
+   "id": "20261220-113041",
+   "kind": "daily",
+   "started": "2026-12-20T11:30:41+00:00",
+   "state": "done",
+   "ended": "2026-12-20T11:56:41+00:00",
+   "title": "The Baker's Golden Crumb",
+   "seconds": 51.4,
+   "took": 1558,
+   "brains": [
+    {
+     "task": "strategy",
+     "provider": "gemini"
+    },
+    {
+     "task": "script",
+     "provider": "gemini"
+    },
+    {
+     "task": "frame_check",
+     "provider": "gemini"
+    },
+    {
+     "task": "frame_check",
+     "provider": "gemini"
+    },
+    {
+     "task": "cover",
+     "provider": "gemini"
+    }
+   ]
+  },
+  {
    "id": "20261219-112311",
    "kind": "daily",
    "started": "2026-12-19T11:23:11+00:00",
@@ -337,6 +369,32 @@
   "id": "20261220-113041",
   "kind": "daily",
   "started": "2026-12-20T11:30:41+00:00",
-  "state": "running"
+  "state": "done",
+  "ended": "2026-12-20T11:56:41+00:00",
+  "title": "The Baker's Golden Crumb",
+  "seconds": 51.4,
+  "took": 1558,
+  "brains": [
+   {
+    "task": "strategy",
+    "provider": "gemini"
+   },
+   {
+    "task": "script",
+    "provider": "gemini"
+   },
+   {
+    "task": "frame_check",
+    "provider": "gemini"
+   },
+   {
+    "task": "frame_check",
+    "provider": "gemini"
+   },
+   {
+    "task": "cover",
+    "provider": "gemini"
+   }
+  ]
  }
 }
