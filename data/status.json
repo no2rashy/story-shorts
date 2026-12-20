@@ -67,8 +67,8 @@
    "provider": null
   },
   "frame_check": {
-   "state": "done",
-   "started": "2026-12-19T11:24:56+00:00",
+   "state": "running",
+   "started": "2026-12-20T11:42:06+00:00",
    "note": "",
    "error": null,
    "ended": "2026-12-19T11:26:40+00:00",
