@@ -76,13 +76,13 @@
    "provider": "claude"
   },
   "cover": {
-   "state": "running",
+   "state": "done",
    "started": "2026-12-21T14:02:58+00:00",
    "note": "",
    "error": null,
-   "ended": "2026-12-20T11:56:38+00:00",
-   "secs": 321.9,
-   "provider": "gemini"
+   "ended": "2026-12-21T14:03:06+00:00",
+   "secs": 7.5,
+   "provider": "claude"
   },
   "review": {
    "state": "waiting",
