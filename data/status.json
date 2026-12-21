@@ -49,13 +49,13 @@
    "provider": "claude"
   },
   "script": {
-   "state": "running",
+   "state": "done",
    "started": "2026-12-21T14:00:47+00:00",
    "note": "",
    "error": null,
-   "ended": "2026-12-20T11:40:52+00:00",
-   "secs": 324.8,
-   "provider": "gemini"
+   "ended": "2026-12-21T14:00:59+00:00",
+   "secs": 12.4,
+   "provider": "claude"
   },
   "video": {
    "state": "done",
