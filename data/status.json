@@ -2,11 +2,11 @@
   "agents": {
     "analytics": {
       "state": "done",
-      "started": "2026-12-20T11:30:43+00:00",
+      "started": "2026-12-21T14:00:24+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-20T11:30:45+00:00",
-      "secs": 1.8,
+      "ended": "2026-12-21T14:00:25+00:00",
+      "secs": 1.9,
       "provider": null
     },
     "lesson": {
@@ -15,85 +15,113 @@
     },
     "reply": {
       "state": "done",
-      "started": "2026-12-20T11:30:48+00:00",
+      "started": "2026-12-21T14:00:29+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-20T11:30:50+00:00",
-      "secs": 1.9,
+      "ended": "2026-12-21T14:00:31+00:00",
+      "secs": 1.8,
       "provider": null
     },
     "research": {
       "state": "failed",
-      "started": "2026-12-20T11:30:52+00:00",
+      "started": "2026-12-21T14:00:33+00:00",
       "note": "",
       "error": "RuntimeError: YOUTUBE_API_KEY is not set",
-      "ended": "2026-12-20T11:30:54+00:00",
+      "ended": "2026-12-21T14:00:34+00:00",
       "secs": 1.7
     },
     "hook": {
       "state": "done",
-      "started": "2026-12-20T11:30:55+00:00",
+      "started": "2026-12-21T14:00:36+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-20T11:30:57+00:00",
-      "secs": 1.8,
+      "ended": "2026-12-21T14:00:38+00:00",
+      "secs": 2.1,
       "provider": null
     },
     "strategy": {
       "state": "done",
-      "started": "2026-12-20T11:30:59+00:00",
+      "started": "2026-12-21T14:00:40+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-20T11:35:25+00:00",
-      "secs": 266.5,
-      "provider": "gemini"
+      "ended": "2026-12-21T14:00:45+00:00",
+      "secs": 4.6,
+      "provider": "claude"
     },
     "script": {
       "state": "done",
-      "started": "2026-12-20T11:35:27+00:00",
+      "started": "2026-12-21T14:00:47+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-20T11:40:52+00:00",
-      "secs": 324.8,
-      "provider": "gemini"
+      "ended": "2026-12-21T14:00:59+00:00",
+      "secs": 12.4,
+      "provider": "claude"
     },
     "video": {
       "state": "done",
-      "started": "2026-12-20T11:50:29+00:00",
+      "started": "2026-12-21T14:02:24+00:00",
       "note": "voice, captions, music",
       "error": null,
-      "ended": "2026-12-20T11:51:14+00:00",
-      "secs": 45.0,
+      "ended": "2026-12-21T14:02:57+00:00",
+      "secs": 32.5,
       "provider": null
     },
     "frame_check": {
       "state": "done",
-      "started": "2026-12-20T11:42:06+00:00",
+      "started": "2026-12-21T14:02:12+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-20T11:50:28+00:00",
-      "secs": 501.8,
-      "provider": "gemini"
+      "ended": "2026-12-21T14:02:22+00:00",
+      "secs": 10.1,
+      "provider": "claude"
     },
     "cover": {
       "state": "done",
-      "started": "2026-12-20T11:51:16+00:00",
+      "started": "2026-12-21T14:02:58+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-20T11:56:38+00:00",
-      "secs": 321.9,
-      "provider": "gemini"
+      "ended": "2026-12-21T14:03:06+00:00",
+      "secs": 7.5,
+      "provider": "claude"
     },
     "review": {
       "state": "waiting",
-      "note": "The Baker's Golden Crumb",
-      "started": "2026-12-20T11:56:39+00:00"
+      "note": "The Cake That Cleared the Street",
+      "started": "2026-12-21T14:03:08+00:00"
     },
     "post": {
       "state": "idle"
     }
   },
   "runs": [
+    {
+      "id": "20261221-140022",
+      "kind": "daily",
+      "started": "2026-12-21T14:00:22+00:00",
+      "state": "done",
+      "ended": "2026-12-21T14:03:10+00:00",
+      "title": "The Cake That Cleared the Street",
+      "seconds": 42.8,
+      "took": 166,
+      "brains": [
+        {
+          "task": "strategy",
+          "provider": "claude"
+        },
+        {
+          "task": "script",
+          "provider": "claude"
+        },
+        {
+          "task": "frame_check",
+          "provider": "claude"
+        },
+        {
+          "task": "cover",
+          "provider": "claude"
+        }
+      ]
+    },
     {
       "id": "20261220-113041",
       "kind": "daily",
@@ -366,34 +394,30 @@
     }
   ],
   "run": {
-    "id": "20261220-113041",
+    "id": "20261221-140022",
     "kind": "daily",
-    "started": "2026-12-20T11:30:41+00:00",
+    "started": "2026-12-21T14:00:22+00:00",
     "state": "done",
-    "ended": "2026-12-20T11:56:41+00:00",
-    "title": "The Baker's Golden Crumb",
-    "seconds": 51.4,
-    "took": 1558,
+    "ended": "2026-12-21T14:03:10+00:00",
+    "title": "The Cake That Cleared the Street",
+    "seconds": 42.8,
+    "took": 166,
     "brains": [
       {
         "task": "strategy",
-        "provider": "gemini"
+        "provider": "claude"
       },
       {
         "task": "script",
-        "provider": "gemini"
+        "provider": "claude"
       },
       {
         "task": "frame_check",
-        "provider": "gemini"
-      },
-      {
-        "task": "frame_check",
-        "provider": "gemini"
+        "provider": "claude"
       },
       {
         "task": "cover",
-        "provider": "gemini"
+        "provider": "claude"
       }
     ]
   }
