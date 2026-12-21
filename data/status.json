@@ -40,13 +40,13 @@
    "provider": null
   },
   "strategy": {
-   "state": "running",
+   "state": "done",
    "started": "2026-12-21T14:00:40+00:00",
    "note": "",
    "error": null,
-   "ended": "2026-12-20T11:35:25+00:00",
-   "secs": 266.5,
-   "provider": "gemini"
+   "ended": "2026-12-21T14:00:45+00:00",
+   "secs": 4.6,
+   "provider": "claude"
   },
   "script": {
    "state": "done",
