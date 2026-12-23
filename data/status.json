@@ -23,12 +23,12 @@
    "provider": null
   },
   "research": {
-   "state": "running",
+   "state": "failed",
    "started": "2026-12-23T13:00:29+00:00",
    "note": "",
-   "error": null,
-   "ended": "2026-12-22T13:21:56+00:00",
-   "secs": 1.8
+   "error": "RuntimeError: YOUTUBE_API_KEY is not set",
+   "ended": "2026-12-23T13:00:32+00:00",
+   "secs": 2.2
   },
   "hook": {
    "state": "done",
