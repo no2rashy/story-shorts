@@ -31,8 +31,8 @@
    "secs": 2.2
   },
   "hook": {
-   "state": "done",
-   "started": "2026-12-22T13:21:58+00:00",
+   "state": "running",
+   "started": "2026-12-23T13:00:34+00:00",
    "note": "",
    "error": null,
    "ended": "2026-12-22T13:21:59+00:00",
