@@ -31,12 +31,12 @@
    "secs": 1.5
   },
   "hook": {
-   "state": "running",
+   "state": "done",
    "started": "2026-12-24T13:06:38+00:00",
    "note": "",
    "error": null,
-   "ended": "2026-12-23T13:00:36+00:00",
-   "secs": 2.1,
+   "ended": "2026-12-24T13:06:40+00:00",
+   "secs": 1.6,
    "provider": null
   },
   "strategy": {
