@@ -447,35 +447,9 @@
   }
  ],
  "run": {
-  "id": "20261223-130016",
+  "id": "20261224-130625",
   "kind": "daily",
-  "started": "2026-12-23T13:00:16+00:00",
-  "state": "done",
-  "ended": "2026-12-23T13:30:18+00:00",
-  "title": "The Lamppost That Borrowed a Scarf",
-  "seconds": 39.7,
-  "took": 1799,
-  "brains": [
-   {
-    "task": "strategy",
-    "provider": "claude"
-   },
-   {
-    "task": "script",
-    "provider": "claude"
-   },
-   {
-    "task": "frame_check",
-    "provider": "claude"
-   },
-   {
-    "task": "frame_check",
-    "provider": "claude"
-   },
-   {
-    "task": "cover",
-    "provider": "claude"
-   }
-  ]
+  "started": "2026-12-24T13:06:25+00:00",
+  "state": "running"
  }
 }
