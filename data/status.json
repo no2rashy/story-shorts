@@ -2,11 +2,11 @@
   "agents": {
     "analytics": {
       "state": "done",
-      "started": "2026-12-23T13:00:19+00:00",
+      "started": "2026-12-24T13:06:27+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-23T13:00:21+00:00",
-      "secs": 2.1,
+      "ended": "2026-12-24T13:06:28+00:00",
+      "secs": 1.8,
       "provider": null
     },
     "lesson": {
@@ -15,85 +15,117 @@
     },
     "reply": {
       "state": "done",
-      "started": "2026-12-23T13:00:25+00:00",
+      "started": "2026-12-24T13:06:32+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-23T13:00:27+00:00",
-      "secs": 2.0,
+      "ended": "2026-12-24T13:06:33+00:00",
+      "secs": 1.6,
       "provider": null
     },
     "research": {
       "state": "failed",
-      "started": "2026-12-23T13:00:29+00:00",
+      "started": "2026-12-24T13:06:35+00:00",
       "note": "",
       "error": "RuntimeError: YOUTUBE_API_KEY is not set",
-      "ended": "2026-12-23T13:00:32+00:00",
-      "secs": 2.2
+      "ended": "2026-12-24T13:06:36+00:00",
+      "secs": 1.5
     },
     "hook": {
       "state": "done",
-      "started": "2026-12-23T13:00:34+00:00",
+      "started": "2026-12-24T13:06:38+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-23T13:00:36+00:00",
-      "secs": 2.1,
+      "ended": "2026-12-24T13:06:40+00:00",
+      "secs": 1.6,
       "provider": null
     },
     "strategy": {
       "state": "done",
-      "started": "2026-12-23T13:00:38+00:00",
+      "started": "2026-12-24T13:06:41+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-23T13:00:43+00:00",
-      "secs": 5.4,
+      "ended": "2026-12-24T13:06:45+00:00",
+      "secs": 4.1,
       "provider": "claude"
     },
     "script": {
       "state": "done",
-      "started": "2026-12-23T13:00:45+00:00",
+      "started": "2026-12-24T13:06:47+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-23T13:01:08+00:00",
-      "secs": 23.1,
+      "ended": "2026-12-24T13:07:10+00:00",
+      "secs": 23.0,
       "provider": "claude"
     },
     "video": {
       "state": "done",
-      "started": "2026-12-23T13:29:27+00:00",
+      "started": "2026-12-24T13:36:31+00:00",
       "note": "voice, captions, music",
       "error": null,
-      "ended": "2026-12-23T13:30:02+00:00",
-      "secs": 34.6,
+      "ended": "2026-12-24T13:37:20+00:00",
+      "secs": 48.6,
       "provider": null
     },
     "frame_check": {
       "state": "done",
-      "started": "2026-12-23T13:10:00+00:00",
+      "started": "2026-12-24T13:17:27+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-23T13:29:25+00:00",
-      "secs": 1165.1,
+      "ended": "2026-12-24T13:36:29+00:00",
+      "secs": 1142.7,
       "provider": "claude"
     },
     "cover": {
       "state": "done",
-      "started": "2026-12-23T13:30:04+00:00",
+      "started": "2026-12-24T13:37:21+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-23T13:30:14+00:00",
-      "secs": 9.8,
+      "ended": "2026-12-24T13:37:31+00:00",
+      "secs": 9.5,
       "provider": "claude"
     },
     "review": {
       "state": "waiting",
-      "note": "The Lamppost That Borrowed a Scarf",
-      "started": "2026-12-23T13:30:16+00:00"
+      "note": "The Scratching in the Christmas Chimney",
+      "started": "2026-12-24T13:37:32+00:00"
     },
     "post": {
       "state": "idle"
     }
   },
   "runs": [
+    {
+      "id": "20261224-130625",
+      "kind": "daily",
+      "started": "2026-12-24T13:06:25+00:00",
+      "state": "done",
+      "ended": "2026-12-24T13:37:34+00:00",
+      "title": "The Scratching in the Christmas Chimney",
+      "seconds": 44.4,
+      "took": 1868,
+      "brains": [
+        {
+          "task": "strategy",
+          "provider": "claude"
+        },
+        {
+          "task": "script",
+          "provider": "claude"
+        },
+        {
+          "task": "frame_check",
+          "provider": "claude"
+        },
+        {
+          "task": "frame_check",
+          "provider": "claude"
+        },
+        {
+          "task": "cover",
+          "provider": "claude"
+        }
+      ]
+    },
     {
       "id": "20261223-130016",
       "kind": "daily",
@@ -447,14 +479,14 @@
     }
   ],
   "run": {
-    "id": "20261223-130016",
+    "id": "20261224-130625",
     "kind": "daily",
-    "started": "2026-12-23T13:00:16+00:00",
+    "started": "2026-12-24T13:06:25+00:00",
     "state": "done",
-    "ended": "2026-12-23T13:30:18+00:00",
-    "title": "The Lamppost That Borrowed a Scarf",
-    "seconds": 39.7,
-    "took": 1799,
+    "ended": "2026-12-24T13:37:34+00:00",
+    "title": "The Scratching in the Christmas Chimney",
+    "seconds": 44.4,
+    "took": 1868,
     "brains": [
       {
         "task": "strategy",
