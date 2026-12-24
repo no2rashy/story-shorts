@@ -1,12 +1,12 @@
 {
  "agents": {
   "analytics": {
-   "state": "running",
+   "state": "done",
    "started": "2026-12-24T13:06:27+00:00",
    "note": "",
    "error": null,
-   "ended": "2026-12-23T13:00:21+00:00",
-   "secs": 2.1,
+   "ended": "2026-12-24T13:06:28+00:00",
+   "secs": 1.8,
    "provider": null
   },
   "lesson": {
