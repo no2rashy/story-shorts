@@ -95,6 +95,38 @@
  },
  "runs": [
   {
+   "id": "20261224-130625",
+   "kind": "daily",
+   "started": "2026-12-24T13:06:25+00:00",
+   "state": "done",
+   "ended": "2026-12-24T13:37:34+00:00",
+   "title": "The Scratching in the Christmas Chimney",
+   "seconds": 44.4,
+   "took": 1868,
+   "brains": [
+    {
+     "task": "strategy",
+     "provider": "claude"
+    },
+    {
+     "task": "script",
+     "provider": "claude"
+    },
+    {
+     "task": "frame_check",
+     "provider": "claude"
+    },
+    {
+     "task": "frame_check",
+     "provider": "claude"
+    },
+    {
+     "task": "cover",
+     "provider": "claude"
+    }
+   ]
+  },
+  {
    "id": "20261223-130016",
    "kind": "daily",
    "started": "2026-12-23T13:00:16+00:00",
@@ -450,6 +482,32 @@
   "id": "20261224-130625",
   "kind": "daily",
   "started": "2026-12-24T13:06:25+00:00",
-  "state": "running"
+  "state": "done",
+  "ended": "2026-12-24T13:37:34+00:00",
+  "title": "The Scratching in the Christmas Chimney",
+  "seconds": 44.4,
+  "took": 1868,
+  "brains": [
+   {
+    "task": "strategy",
+    "provider": "claude"
+   },
+   {
+    "task": "script",
+    "provider": "claude"
+   },
+   {
+    "task": "frame_check",
+    "provider": "claude"
+   },
+   {
+    "task": "frame_check",
+    "provider": "claude"
+   },
+   {
+    "task": "cover",
+    "provider": "claude"
+   }
+  ]
  }
 }
