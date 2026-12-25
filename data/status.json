@@ -2,11 +2,11 @@
   "agents": {
     "analytics": {
       "state": "done",
-      "started": "2026-12-24T13:06:27+00:00",
+      "started": "2026-12-25T12:58:21+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-24T13:06:28+00:00",
-      "secs": 1.8,
+      "ended": "2026-12-25T12:58:23+00:00",
+      "secs": 1.6,
       "provider": null
     },
     "lesson": {
@@ -15,85 +15,117 @@
     },
     "reply": {
       "state": "done",
-      "started": "2026-12-24T13:06:32+00:00",
+      "started": "2026-12-25T12:58:27+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-24T13:06:33+00:00",
-      "secs": 1.6,
+      "ended": "2026-12-25T12:58:28+00:00",
+      "secs": 1.8,
       "provider": null
     },
     "research": {
       "state": "failed",
-      "started": "2026-12-24T13:06:35+00:00",
+      "started": "2026-12-25T12:58:30+00:00",
       "note": "",
       "error": "RuntimeError: YOUTUBE_API_KEY is not set",
-      "ended": "2026-12-24T13:06:36+00:00",
-      "secs": 1.5
+      "ended": "2026-12-25T12:58:32+00:00",
+      "secs": 1.8
     },
     "hook": {
       "state": "done",
-      "started": "2026-12-24T13:06:38+00:00",
+      "started": "2026-12-25T12:58:34+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-24T13:06:40+00:00",
+      "ended": "2026-12-25T12:58:35+00:00",
       "secs": 1.6,
       "provider": null
     },
     "strategy": {
       "state": "done",
-      "started": "2026-12-24T13:06:41+00:00",
+      "started": "2026-12-25T12:58:37+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-24T13:06:45+00:00",
+      "ended": "2026-12-25T12:58:41+00:00",
       "secs": 4.1,
       "provider": "claude"
     },
     "script": {
       "state": "done",
-      "started": "2026-12-24T13:06:47+00:00",
+      "started": "2026-12-25T12:58:43+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-24T13:07:10+00:00",
-      "secs": 23.0,
+      "ended": "2026-12-25T12:59:03+00:00",
+      "secs": 19.9,
       "provider": "claude"
     },
     "video": {
       "state": "done",
-      "started": "2026-12-24T13:36:31+00:00",
+      "started": "2026-12-25T13:25:24+00:00",
       "note": "voice, captions, music",
       "error": null,
-      "ended": "2026-12-24T13:37:20+00:00",
-      "secs": 48.6,
+      "ended": "2026-12-25T13:26:26+00:00",
+      "secs": 61.4,
       "provider": null
     },
     "frame_check": {
       "state": "done",
-      "started": "2026-12-24T13:17:27+00:00",
+      "started": "2026-12-25T13:09:25+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-24T13:36:29+00:00",
-      "secs": 1142.7,
+      "ended": "2026-12-25T13:25:23+00:00",
+      "secs": 957.6,
       "provider": "claude"
     },
     "cover": {
       "state": "done",
-      "started": "2026-12-24T13:37:21+00:00",
+      "started": "2026-12-25T13:26:28+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-24T13:37:31+00:00",
-      "secs": 9.5,
+      "ended": "2026-12-25T13:26:37+00:00",
+      "secs": 9.7,
       "provider": "claude"
     },
     "review": {
       "state": "waiting",
-      "note": "The Scratching in the Christmas Chimney",
-      "started": "2026-12-24T13:37:32+00:00"
+      "note": "Wet Footprints on Christmas Night",
+      "started": "2026-12-25T13:26:39+00:00"
     },
     "post": {
       "state": "idle"
     }
   },
   "runs": [
+    {
+      "id": "20261225-125819",
+      "kind": "daily",
+      "started": "2026-12-25T12:58:19+00:00",
+      "state": "done",
+      "ended": "2026-12-25T13:26:41+00:00",
+      "title": "Wet Footprints on Christmas Night",
+      "seconds": 42.3,
+      "took": 1699,
+      "brains": [
+        {
+          "task": "strategy",
+          "provider": "claude"
+        },
+        {
+          "task": "script",
+          "provider": "claude"
+        },
+        {
+          "task": "frame_check",
+          "provider": "claude"
+        },
+        {
+          "task": "frame_check",
+          "provider": "claude"
+        },
+        {
+          "task": "cover",
+          "provider": "claude"
+        }
+      ]
+    },
     {
       "id": "20261224-130625",
       "kind": "daily",
@@ -479,14 +511,14 @@
     }
   ],
   "run": {
-    "id": "20261224-130625",
+    "id": "20261225-125819",
     "kind": "daily",
-    "started": "2026-12-24T13:06:25+00:00",
+    "started": "2026-12-25T12:58:19+00:00",
     "state": "done",
-    "ended": "2026-12-24T13:37:34+00:00",
-    "title": "The Scratching in the Christmas Chimney",
-    "seconds": 44.4,
-    "took": 1868,
+    "ended": "2026-12-25T13:26:41+00:00",
+    "title": "Wet Footprints on Christmas Night",
+    "seconds": 42.3,
+    "took": 1699,
     "brains": [
       {
         "task": "strategy",
