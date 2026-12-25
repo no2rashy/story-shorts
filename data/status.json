@@ -49,8 +49,8 @@
    "provider": "claude"
   },
   "script": {
-   "state": "done",
-   "started": "2026-12-24T13:06:47+00:00",
+   "state": "running",
+   "started": "2026-12-25T12:58:43+00:00",
    "note": "",
    "error": null,
    "ended": "2026-12-24T13:07:10+00:00",
