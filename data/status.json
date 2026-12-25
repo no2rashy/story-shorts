@@ -479,35 +479,9 @@
   }
  ],
  "run": {
-  "id": "20261224-130625",
+  "id": "20261225-125819",
   "kind": "daily",
-  "started": "2026-12-24T13:06:25+00:00",
-  "state": "done",
-  "ended": "2026-12-24T13:37:34+00:00",
-  "title": "The Scratching in the Christmas Chimney",
-  "seconds": 44.4,
-  "took": 1868,
-  "brains": [
-   {
-    "task": "strategy",
-    "provider": "claude"
-   },
-   {
-    "task": "script",
-    "provider": "claude"
-   },
-   {
-    "task": "frame_check",
-    "provider": "claude"
-   },
-   {
-    "task": "frame_check",
-    "provider": "claude"
-   },
-   {
-    "task": "cover",
-    "provider": "claude"
-   }
-  ]
+  "started": "2026-12-25T12:58:19+00:00",
+  "state": "running"
  }
 }
