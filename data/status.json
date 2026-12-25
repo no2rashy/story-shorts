@@ -49,12 +49,12 @@
    "provider": "claude"
   },
   "script": {
-   "state": "running",
+   "state": "done",
    "started": "2026-12-25T12:58:43+00:00",
    "note": "",
    "error": null,
-   "ended": "2026-12-24T13:07:10+00:00",
-   "secs": 23.0,
+   "ended": "2026-12-25T12:59:03+00:00",
+   "secs": 19.9,
    "provider": "claude"
   },
   "video": {
