@@ -511,35 +511,9 @@
   }
  ],
  "run": {
-  "id": "20261225-125819",
+  "id": "20261226-121825",
   "kind": "daily",
-  "started": "2026-12-25T12:58:19+00:00",
-  "state": "done",
-  "ended": "2026-12-25T13:26:41+00:00",
-  "title": "Wet Footprints on Christmas Night",
-  "seconds": 42.3,
-  "took": 1699,
-  "brains": [
-   {
-    "task": "strategy",
-    "provider": "claude"
-   },
-   {
-    "task": "script",
-    "provider": "claude"
-   },
-   {
-    "task": "frame_check",
-    "provider": "claude"
-   },
-   {
-    "task": "frame_check",
-    "provider": "claude"
-   },
-   {
-    "task": "cover",
-    "provider": "claude"
-   }
-  ]
+  "started": "2026-12-26T12:18:25+00:00",
+  "state": "running"
  }
 }
