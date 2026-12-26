@@ -95,6 +95,38 @@
  },
  "runs": [
   {
+   "id": "20261226-121825",
+   "kind": "daily",
+   "started": "2026-12-26T12:18:25+00:00",
+   "state": "done",
+   "ended": "2026-12-26T12:52:25+00:00",
+   "title": "The Presents That Kept Shrinking",
+   "seconds": 43.7,
+   "took": 2039,
+   "brains": [
+    {
+     "task": "strategy",
+     "provider": "claude"
+    },
+    {
+     "task": "script",
+     "provider": "claude"
+    },
+    {
+     "task": "frame_check",
+     "provider": "claude"
+    },
+    {
+     "task": "frame_check",
+     "provider": "claude"
+    },
+    {
+     "task": "cover",
+     "provider": "claude"
+    }
+   ]
+  },
+  {
    "id": "20261225-125819",
    "kind": "daily",
    "started": "2026-12-25T12:58:19+00:00",
@@ -514,6 +546,32 @@
   "id": "20261226-121825",
   "kind": "daily",
   "started": "2026-12-26T12:18:25+00:00",
-  "state": "running"
+  "state": "done",
+  "ended": "2026-12-26T12:52:25+00:00",
+  "title": "The Presents That Kept Shrinking",
+  "seconds": 43.7,
+  "took": 2039,
+  "brains": [
+   {
+    "task": "strategy",
+    "provider": "claude"
+   },
+   {
+    "task": "script",
+    "provider": "claude"
+   },
+   {
+    "task": "frame_check",
+    "provider": "claude"
+   },
+   {
+    "task": "frame_check",
+    "provider": "claude"
+   },
+   {
+    "task": "cover",
+    "provider": "claude"
+   }
+  ]
  }
 }
