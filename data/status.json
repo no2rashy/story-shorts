@@ -2,11 +2,11 @@
   "agents": {
     "analytics": {
       "state": "done",
-      "started": "2026-12-26T12:18:27+00:00",
+      "started": "2026-12-27T12:32:32+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-26T12:18:28+00:00",
-      "secs": 1.8,
+      "ended": "2026-12-27T12:32:34+00:00",
+      "secs": 1.9,
       "provider": null
     },
     "lesson": {
@@ -15,85 +15,117 @@
     },
     "reply": {
       "state": "done",
-      "started": "2026-12-26T12:18:32+00:00",
+      "started": "2026-12-27T12:32:37+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-26T12:18:34+00:00",
-      "secs": 1.8,
+      "ended": "2026-12-27T12:32:39+00:00",
+      "secs": 1.7,
       "provider": null
     },
     "research": {
       "state": "failed",
-      "started": "2026-12-26T12:18:35+00:00",
+      "started": "2026-12-27T12:32:40+00:00",
       "note": "",
       "error": "RuntimeError: YOUTUBE_API_KEY is not set",
-      "ended": "2026-12-26T12:18:37+00:00",
-      "secs": 1.8
+      "ended": "2026-12-27T12:32:42+00:00",
+      "secs": 1.5
     },
     "hook": {
       "state": "done",
-      "started": "2026-12-26T12:18:39+00:00",
+      "started": "2026-12-27T12:32:44+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-26T12:18:41+00:00",
-      "secs": 1.9,
+      "ended": "2026-12-27T12:32:45+00:00",
+      "secs": 1.7,
       "provider": null
     },
     "strategy": {
       "state": "done",
-      "started": "2026-12-26T12:18:43+00:00",
+      "started": "2026-12-27T12:32:47+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-26T12:18:48+00:00",
-      "secs": 4.7,
+      "ended": "2026-12-27T12:32:52+00:00",
+      "secs": 4.8,
       "provider": "claude"
     },
     "script": {
       "state": "done",
-      "started": "2026-12-26T12:18:50+00:00",
+      "started": "2026-12-27T12:32:54+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-26T12:19:11+00:00",
-      "secs": 21.3,
+      "ended": "2026-12-27T12:33:14+00:00",
+      "secs": 20.1,
       "provider": "claude"
     },
     "video": {
       "state": "done",
-      "started": "2026-12-26T12:51:20+00:00",
+      "started": "2026-12-27T12:59:50+00:00",
       "note": "voice, captions, music",
       "error": null,
-      "ended": "2026-12-26T12:52:11+00:00",
-      "secs": 50.7,
+      "ended": "2026-12-27T13:00:43+00:00",
+      "secs": 52.6,
       "provider": null
     },
     "frame_check": {
       "state": "done",
-      "started": "2026-12-26T12:31:12+00:00",
+      "started": "2026-12-27T12:41:10+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-26T12:51:18+00:00",
-      "secs": 1206.8,
+      "ended": "2026-12-27T12:59:48+00:00",
+      "secs": 1118.5,
       "provider": "claude"
     },
     "cover": {
       "state": "done",
-      "started": "2026-12-26T12:52:13+00:00",
+      "started": "2026-12-27T13:00:44+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-26T12:52:22+00:00",
-      "secs": 8.8,
+      "ended": "2026-12-27T13:00:54+00:00",
+      "secs": 10.0,
       "provider": "claude"
     },
     "review": {
       "state": "waiting",
-      "note": "The Presents That Kept Shrinking",
-      "started": "2026-12-26T12:52:23+00:00"
+      "note": "Who Keeps Taking Just One Sock?",
+      "started": "2026-12-27T13:00:56+00:00"
     },
     "post": {
       "state": "idle"
     }
   },
   "runs": [
+    {
+      "id": "20261227-123230",
+      "kind": "daily",
+      "started": "2026-12-27T12:32:30+00:00",
+      "state": "done",
+      "ended": "2026-12-27T13:00:58+00:00",
+      "title": "Who Keeps Taking Just One Sock?",
+      "seconds": 44.8,
+      "took": 1706,
+      "brains": [
+        {
+          "task": "strategy",
+          "provider": "claude"
+        },
+        {
+          "task": "script",
+          "provider": "claude"
+        },
+        {
+          "task": "frame_check",
+          "provider": "claude"
+        },
+        {
+          "task": "frame_check",
+          "provider": "claude"
+        },
+        {
+          "task": "cover",
+          "provider": "claude"
+        }
+      ]
+    },
     {
       "id": "20261226-121825",
       "kind": "daily",
@@ -543,14 +575,14 @@
     }
   ],
   "run": {
-    "id": "20261226-121825",
+    "id": "20261227-123230",
     "kind": "daily",
-    "started": "2026-12-26T12:18:25+00:00",
+    "started": "2026-12-27T12:32:30+00:00",
     "state": "done",
-    "ended": "2026-12-26T12:52:25+00:00",
-    "title": "The Presents That Kept Shrinking",
-    "seconds": 43.7,
-    "took": 2039,
+    "ended": "2026-12-27T13:00:58+00:00",
+    "title": "Who Keeps Taking Just One Sock?",
+    "seconds": 44.8,
+    "took": 1706,
     "brains": [
       {
         "task": "strategy",
