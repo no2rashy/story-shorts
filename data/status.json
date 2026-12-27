@@ -95,6 +95,38 @@
  },
  "runs": [
   {
+   "id": "20261227-123230",
+   "kind": "daily",
+   "started": "2026-12-27T12:32:30+00:00",
+   "state": "done",
+   "ended": "2026-12-27T13:00:58+00:00",
+   "title": "Who Keeps Taking Just One Sock?",
+   "seconds": 44.8,
+   "took": 1706,
+   "brains": [
+    {
+     "task": "strategy",
+     "provider": "claude"
+    },
+    {
+     "task": "script",
+     "provider": "claude"
+    },
+    {
+     "task": "frame_check",
+     "provider": "claude"
+    },
+    {
+     "task": "frame_check",
+     "provider": "claude"
+    },
+    {
+     "task": "cover",
+     "provider": "claude"
+    }
+   ]
+  },
+  {
    "id": "20261226-121825",
    "kind": "daily",
    "started": "2026-12-26T12:18:25+00:00",
@@ -546,6 +578,32 @@
   "id": "20261227-123230",
   "kind": "daily",
   "started": "2026-12-27T12:32:30+00:00",
-  "state": "running"
+  "state": "done",
+  "ended": "2026-12-27T13:00:58+00:00",
+  "title": "Who Keeps Taking Just One Sock?",
+  "seconds": 44.8,
+  "took": 1706,
+  "brains": [
+   {
+    "task": "strategy",
+    "provider": "claude"
+   },
+   {
+    "task": "script",
+    "provider": "claude"
+   },
+   {
+    "task": "frame_check",
+    "provider": "claude"
+   },
+   {
+    "task": "frame_check",
+    "provider": "claude"
+   },
+   {
+    "task": "cover",
+    "provider": "claude"
+   }
+  ]
  }
 }
