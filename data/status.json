@@ -2,11 +2,11 @@
   "agents": {
     "analytics": {
       "state": "done",
-      "started": "2026-12-27T12:32:32+00:00",
+      "started": "2026-12-28T15:24:24+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-27T12:32:34+00:00",
-      "secs": 1.9,
+      "ended": "2026-12-28T15:24:25+00:00",
+      "secs": 1.8,
       "provider": null
     },
     "lesson": {
@@ -15,85 +15,117 @@
     },
     "reply": {
       "state": "done",
-      "started": "2026-12-27T12:32:37+00:00",
+      "started": "2026-12-28T15:24:29+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-27T12:32:39+00:00",
-      "secs": 1.7,
+      "ended": "2026-12-28T15:24:31+00:00",
+      "secs": 1.8,
       "provider": null
     },
     "research": {
       "state": "failed",
-      "started": "2026-12-27T12:32:40+00:00",
+      "started": "2026-12-28T15:24:33+00:00",
       "note": "",
       "error": "RuntimeError: YOUTUBE_API_KEY is not set",
-      "ended": "2026-12-27T12:32:42+00:00",
-      "secs": 1.5
+      "ended": "2026-12-28T15:24:35+00:00",
+      "secs": 1.7
     },
     "hook": {
       "state": "done",
-      "started": "2026-12-27T12:32:44+00:00",
+      "started": "2026-12-28T15:24:37+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-27T12:32:45+00:00",
+      "ended": "2026-12-28T15:24:38+00:00",
       "secs": 1.7,
       "provider": null
     },
     "strategy": {
       "state": "done",
-      "started": "2026-12-27T12:32:47+00:00",
+      "started": "2026-12-28T15:24:40+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-27T12:32:52+00:00",
-      "secs": 4.8,
+      "ended": "2026-12-28T15:24:44+00:00",
+      "secs": 4.2,
       "provider": "claude"
     },
     "script": {
       "state": "done",
-      "started": "2026-12-27T12:32:54+00:00",
+      "started": "2026-12-28T15:24:46+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-27T12:33:14+00:00",
-      "secs": 20.1,
+      "ended": "2026-12-28T15:25:04+00:00",
+      "secs": 18.4,
       "provider": "claude"
     },
     "video": {
       "state": "done",
-      "started": "2026-12-27T12:59:50+00:00",
+      "started": "2026-12-28T15:56:10+00:00",
       "note": "voice, captions, music",
       "error": null,
-      "ended": "2026-12-27T13:00:43+00:00",
-      "secs": 52.6,
+      "ended": "2026-12-28T15:57:02+00:00",
+      "secs": 52.0,
       "provider": null
     },
     "frame_check": {
       "state": "done",
-      "started": "2026-12-27T12:41:10+00:00",
+      "started": "2026-12-28T15:41:05+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-27T12:59:48+00:00",
-      "secs": 1118.5,
+      "ended": "2026-12-28T15:56:09+00:00",
+      "secs": 903.4,
       "provider": "claude"
     },
     "cover": {
       "state": "done",
-      "started": "2026-12-27T13:00:44+00:00",
+      "started": "2026-12-28T15:57:04+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-27T13:00:54+00:00",
-      "secs": 10.0,
+      "ended": "2026-12-28T15:57:13+00:00",
+      "secs": 9.0,
       "provider": "claude"
     },
     "review": {
       "state": "waiting",
-      "note": "Who Keeps Taking Just One Sock?",
-      "started": "2026-12-27T13:00:56+00:00"
+      "note": "The Thief Who Only Took One Mitten",
+      "started": "2026-12-28T15:57:15+00:00"
     },
     "post": {
       "state": "idle"
     }
   },
   "runs": [
+    {
+      "id": "20261228-152422",
+      "kind": "daily",
+      "started": "2026-12-28T15:24:22+00:00",
+      "state": "done",
+      "ended": "2026-12-28T15:57:17+00:00",
+      "title": "The Thief Who Only Took One Mitten",
+      "seconds": 44.7,
+      "took": 1973,
+      "brains": [
+        {
+          "task": "strategy",
+          "provider": "claude"
+        },
+        {
+          "task": "script",
+          "provider": "claude"
+        },
+        {
+          "task": "frame_check",
+          "provider": "claude"
+        },
+        {
+          "task": "frame_check",
+          "provider": "claude"
+        },
+        {
+          "task": "cover",
+          "provider": "claude"
+        }
+      ]
+    },
     {
       "id": "20261227-123230",
       "kind": "daily",
@@ -575,14 +607,14 @@
     }
   ],
   "run": {
-    "id": "20261227-123230",
+    "id": "20261228-152422",
     "kind": "daily",
-    "started": "2026-12-27T12:32:30+00:00",
+    "started": "2026-12-28T15:24:22+00:00",
     "state": "done",
-    "ended": "2026-12-27T13:00:58+00:00",
-    "title": "Who Keeps Taking Just One Sock?",
-    "seconds": 44.8,
-    "took": 1706,
+    "ended": "2026-12-28T15:57:17+00:00",
+    "title": "The Thief Who Only Took One Mitten",
+    "seconds": 44.7,
+    "took": 1973,
     "brains": [
       {
         "task": "strategy",
