@@ -76,12 +76,12 @@
    "provider": "claude"
   },
   "cover": {
-   "state": "running",
+   "state": "done",
    "started": "2026-12-28T15:57:04+00:00",
    "note": "",
    "error": null,
-   "ended": "2026-12-27T13:00:54+00:00",
-   "secs": 10.0,
+   "ended": "2026-12-28T15:57:13+00:00",
+   "secs": 9.0,
    "provider": "claude"
   },
   "review": {
