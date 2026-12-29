@@ -2,11 +2,11 @@
   "agents": {
     "analytics": {
       "state": "done",
-      "started": "2026-12-28T15:24:24+00:00",
+      "started": "2026-12-29T14:26:30+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-28T15:24:25+00:00",
-      "secs": 1.8,
+      "ended": "2026-12-29T14:26:32+00:00",
+      "secs": 2.0,
       "provider": null
     },
     "lesson": {
@@ -15,64 +15,64 @@
     },
     "reply": {
       "state": "done",
-      "started": "2026-12-28T15:24:29+00:00",
+      "started": "2026-12-29T14:26:36+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-28T15:24:31+00:00",
-      "secs": 1.8,
+      "ended": "2026-12-29T14:26:38+00:00",
+      "secs": 2.1,
       "provider": null
     },
     "research": {
       "state": "failed",
-      "started": "2026-12-28T15:24:33+00:00",
+      "started": "2026-12-29T14:26:40+00:00",
       "note": "",
       "error": "RuntimeError: YOUTUBE_API_KEY is not set",
-      "ended": "2026-12-28T15:24:35+00:00",
-      "secs": 1.7
+      "ended": "2026-12-29T14:26:42+00:00",
+      "secs": 1.9
     },
     "hook": {
       "state": "done",
-      "started": "2026-12-28T15:24:37+00:00",
+      "started": "2026-12-29T14:26:44+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-28T15:24:38+00:00",
-      "secs": 1.7,
+      "ended": "2026-12-29T14:26:47+00:00",
+      "secs": 2.3,
       "provider": null
     },
     "strategy": {
       "state": "done",
-      "started": "2026-12-28T15:24:40+00:00",
+      "started": "2026-12-29T14:26:49+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-28T15:24:44+00:00",
-      "secs": 4.2,
+      "ended": "2026-12-29T14:26:54+00:00",
+      "secs": 4.6,
       "provider": "claude"
     },
     "script": {
       "state": "done",
-      "started": "2026-12-28T15:24:46+00:00",
+      "started": "2026-12-29T14:26:56+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-28T15:25:04+00:00",
-      "secs": 18.4,
+      "ended": "2026-12-29T14:27:20+00:00",
+      "secs": 24.3,
       "provider": "claude"
     },
     "video": {
       "state": "done",
-      "started": "2026-12-28T15:56:10+00:00",
-      "note": "voice, captions, music",
+      "started": "2026-12-29T14:27:22+00:00",
+      "note": "drawing frames",
       "error": null,
-      "ended": "2026-12-28T15:57:02+00:00",
-      "secs": 52.0,
+      "ended": "2026-12-29T14:36:56+00:00",
+      "secs": 573.3,
       "provider": null
     },
     "frame_check": {
-      "state": "done",
-      "started": "2026-12-28T15:41:05+00:00",
+      "state": "failed",
+      "started": "2026-12-29T14:36:58+00:00",
       "note": "",
-      "error": null,
-      "ended": "2026-12-28T15:56:09+00:00",
-      "secs": 903.4,
+      "error": "RuntimeError: Pollinations didn't return an image: gen 402 application/json {\"success\":false,\"error\":{\"message\":\"This key only spends Quest balance. This request needs $0.0020 available. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_quest_pollen_only_quests | legacy 503 applicatio",
+      "ended": "2026-12-29T14:51:29+00:00",
+      "secs": 871.8,
       "provider": "claude"
     },
     "cover": {
@@ -94,6 +94,27 @@
     }
   },
   "runs": [
+    {
+      "id": "20261229-142628",
+      "kind": "daily",
+      "started": "2026-12-29T14:26:28+00:00",
+      "state": "failed",
+      "ended": "2026-12-29T14:51:32+00:00",
+      "brains": [
+        {
+          "task": "strategy",
+          "provider": "claude"
+        },
+        {
+          "task": "script",
+          "provider": "claude"
+        },
+        {
+          "task": "frame_check",
+          "provider": "claude"
+        }
+      ]
+    },
     {
       "id": "20261228-152422",
       "kind": "daily",
@@ -607,14 +628,11 @@
     }
   ],
   "run": {
-    "id": "20261228-152422",
+    "id": "20261229-142628",
     "kind": "daily",
-    "started": "2026-12-28T15:24:22+00:00",
-    "state": "done",
-    "ended": "2026-12-28T15:57:17+00:00",
-    "title": "The Thief Who Only Took One Mitten",
-    "seconds": 44.7,
-    "took": 1973,
+    "started": "2026-12-29T14:26:28+00:00",
+    "state": "failed",
+    "ended": "2026-12-29T14:51:32+00:00",
     "brains": [
       {
         "task": "strategy",
@@ -626,14 +644,6 @@
       },
       {
         "task": "frame_check",
-        "provider": "claude"
-      },
-      {
-        "task": "frame_check",
-        "provider": "claude"
-      },
-      {
-        "task": "cover",
         "provider": "claude"
       }
     ]
