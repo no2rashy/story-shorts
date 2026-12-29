@@ -607,35 +607,9 @@
   }
  ],
  "run": {
-  "id": "20261228-152422",
+  "id": "20261229-142628",
   "kind": "daily",
-  "started": "2026-12-28T15:24:22+00:00",
-  "state": "done",
-  "ended": "2026-12-28T15:57:17+00:00",
-  "title": "The Thief Who Only Took One Mitten",
-  "seconds": 44.7,
-  "took": 1973,
-  "brains": [
-   {
-    "task": "strategy",
-    "provider": "claude"
-   },
-   {
-    "task": "script",
-    "provider": "claude"
-   },
-   {
-    "task": "frame_check",
-    "provider": "claude"
-   },
-   {
-    "task": "frame_check",
-    "provider": "claude"
-   },
-   {
-    "task": "cover",
-    "provider": "claude"
-   }
-  ]
+  "started": "2026-12-29T14:26:28+00:00",
+  "state": "running"
  }
 }
