@@ -2,11 +2,11 @@
   "agents": {
     "analytics": {
       "state": "done",
-      "started": "2026-12-29T14:26:30+00:00",
+      "started": "2026-12-30T13:33:35+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-29T14:26:32+00:00",
-      "secs": 2.0,
+      "ended": "2026-12-30T13:33:36+00:00",
+      "secs": 1.9,
       "provider": null
     },
     "lesson": {
@@ -15,85 +15,117 @@
     },
     "reply": {
       "state": "done",
-      "started": "2026-12-29T14:26:36+00:00",
+      "started": "2026-12-30T13:33:40+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-29T14:26:38+00:00",
-      "secs": 2.1,
+      "ended": "2026-12-30T13:33:42+00:00",
+      "secs": 1.9,
       "provider": null
     },
     "research": {
       "state": "failed",
-      "started": "2026-12-29T14:26:40+00:00",
+      "started": "2026-12-30T13:33:43+00:00",
       "note": "",
       "error": "RuntimeError: YOUTUBE_API_KEY is not set",
-      "ended": "2026-12-29T14:26:42+00:00",
-      "secs": 1.9
+      "ended": "2026-12-30T13:33:45+00:00",
+      "secs": 1.8
     },
     "hook": {
       "state": "done",
-      "started": "2026-12-29T14:26:44+00:00",
+      "started": "2026-12-30T13:33:47+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-29T14:26:47+00:00",
-      "secs": 2.3,
+      "ended": "2026-12-30T13:33:48+00:00",
+      "secs": 1.5,
       "provider": null
     },
     "strategy": {
       "state": "done",
-      "started": "2026-12-29T14:26:49+00:00",
+      "started": "2026-12-30T13:33:50+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-29T14:26:54+00:00",
-      "secs": 4.6,
+      "ended": "2026-12-30T13:33:54+00:00",
+      "secs": 4.3,
       "provider": "claude"
     },
     "script": {
       "state": "done",
-      "started": "2026-12-29T14:26:56+00:00",
+      "started": "2026-12-30T13:33:56+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-29T14:27:20+00:00",
-      "secs": 24.3,
+      "ended": "2026-12-30T13:34:16+00:00",
+      "secs": 20.4,
       "provider": "claude"
     },
     "video": {
       "state": "done",
-      "started": "2026-12-29T14:27:22+00:00",
-      "note": "drawing frames",
+      "started": "2026-12-30T13:53:01+00:00",
+      "note": "voice, captions, music",
       "error": null,
-      "ended": "2026-12-29T14:36:56+00:00",
-      "secs": 573.3,
+      "ended": "2026-12-30T13:53:50+00:00",
+      "secs": 49.3,
       "provider": null
     },
     "frame_check": {
-      "state": "failed",
-      "started": "2026-12-29T14:36:58+00:00",
+      "state": "done",
+      "started": "2026-12-30T13:40:26+00:00",
       "note": "",
-      "error": "RuntimeError: Pollinations didn't return an image: gen 402 application/json {\"success\":false,\"error\":{\"message\":\"This key only spends Quest balance. This request needs $0.0020 available. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_quest_pollen_only_quests | legacy 503 applicatio",
-      "ended": "2026-12-29T14:51:29+00:00",
-      "secs": 871.8,
+      "error": null,
+      "ended": "2026-12-30T13:52:59+00:00",
+      "secs": 752.9,
       "provider": "claude"
     },
     "cover": {
       "state": "done",
-      "started": "2026-12-28T15:57:04+00:00",
+      "started": "2026-12-30T13:53:52+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-28T15:57:13+00:00",
-      "secs": 9.0,
+      "ended": "2026-12-30T13:54:00+00:00",
+      "secs": 8.7,
       "provider": "claude"
     },
     "review": {
       "state": "waiting",
-      "note": "The Thief Who Only Took One Mitten",
-      "started": "2026-12-28T15:57:15+00:00"
+      "note": "The Laundromat's Tiniest Paying Customers",
+      "started": "2026-12-30T13:54:02+00:00"
     },
     "post": {
       "state": "idle"
     }
   },
   "runs": [
+    {
+      "id": "20261230-133333",
+      "kind": "daily",
+      "started": "2026-12-30T13:33:33+00:00",
+      "state": "done",
+      "ended": "2026-12-30T13:54:04+00:00",
+      "title": "The Laundromat's Tiniest Paying Customers",
+      "seconds": 41.9,
+      "took": 1229,
+      "brains": [
+        {
+          "task": "strategy",
+          "provider": "claude"
+        },
+        {
+          "task": "script",
+          "provider": "claude"
+        },
+        {
+          "task": "frame_check",
+          "provider": "claude"
+        },
+        {
+          "task": "frame_check",
+          "provider": "claude"
+        },
+        {
+          "task": "cover",
+          "provider": "claude"
+        }
+      ]
+    },
     {
       "id": "20261229-142628",
       "kind": "daily",
@@ -628,11 +660,14 @@
     }
   ],
   "run": {
-    "id": "20261229-142628",
+    "id": "20261230-133333",
     "kind": "daily",
-    "started": "2026-12-29T14:26:28+00:00",
-    "state": "failed",
-    "ended": "2026-12-29T14:51:32+00:00",
+    "started": "2026-12-30T13:33:33+00:00",
+    "state": "done",
+    "ended": "2026-12-30T13:54:04+00:00",
+    "title": "The Laundromat's Tiniest Paying Customers",
+    "seconds": 41.9,
+    "took": 1229,
     "brains": [
       {
         "task": "strategy",
@@ -644,6 +679,14 @@
       },
       {
         "task": "frame_check",
+        "provider": "claude"
+      },
+      {
+        "task": "frame_check",
+        "provider": "claude"
+      },
+      {
+        "task": "cover",
         "provider": "claude"
       }
     ]
