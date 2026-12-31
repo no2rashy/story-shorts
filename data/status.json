@@ -95,6 +95,38 @@
  },
  "runs": [
   {
+   "id": "20261231-134755",
+   "kind": "daily",
+   "started": "2026-12-31T13:47:55+00:00",
+   "state": "done",
+   "ended": "2026-12-31T14:14:41+00:00",
+   "title": "The Clock That Wouldn't Strike Midnight",
+   "seconds": 46.7,
+   "took": 1604,
+   "brains": [
+    {
+     "task": "strategy",
+     "provider": "claude"
+    },
+    {
+     "task": "script",
+     "provider": "claude"
+    },
+    {
+     "task": "frame_check",
+     "provider": "claude"
+    },
+    {
+     "task": "frame_check",
+     "provider": "claude"
+    },
+    {
+     "task": "cover",
+     "provider": "claude"
+    }
+   ]
+  },
+  {
    "id": "20261230-133333",
    "kind": "daily",
    "started": "2026-12-30T13:33:33+00:00",
@@ -663,6 +695,32 @@
   "id": "20261231-134755",
   "kind": "daily",
   "started": "2026-12-31T13:47:55+00:00",
-  "state": "running"
+  "state": "done",
+  "ended": "2026-12-31T14:14:41+00:00",
+  "title": "The Clock That Wouldn't Strike Midnight",
+  "seconds": 46.7,
+  "took": 1604,
+  "brains": [
+   {
+    "task": "strategy",
+    "provider": "claude"
+   },
+   {
+    "task": "script",
+    "provider": "claude"
+   },
+   {
+    "task": "frame_check",
+    "provider": "claude"
+   },
+   {
+    "task": "frame_check",
+    "provider": "claude"
+   },
+   {
+    "task": "cover",
+    "provider": "claude"
+   }
+  ]
  }
 }
