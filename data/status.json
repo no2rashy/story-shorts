@@ -58,9 +58,9 @@
    "provider": "claude"
   },
   "video": {
-   "state": "done",
-   "started": "2026-12-30T13:53:01+00:00",
-   "note": "voice, captions, music",
+   "state": "running",
+   "started": "2026-12-31T13:48:50+00:00",
+   "note": "drawing frames",
    "error": null,
    "ended": "2026-12-30T13:53:50+00:00",
    "secs": 49.3,
