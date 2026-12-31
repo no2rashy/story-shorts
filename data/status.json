@@ -660,35 +660,9 @@
   }
  ],
  "run": {
-  "id": "20261230-133333",
+  "id": "20261231-134755",
   "kind": "daily",
-  "started": "2026-12-30T13:33:33+00:00",
-  "state": "done",
-  "ended": "2026-12-30T13:54:04+00:00",
-  "title": "The Laundromat's Tiniest Paying Customers",
-  "seconds": 41.9,
-  "took": 1229,
-  "brains": [
-   {
-    "task": "strategy",
-    "provider": "claude"
-   },
-   {
-    "task": "script",
-    "provider": "claude"
-   },
-   {
-    "task": "frame_check",
-    "provider": "claude"
-   },
-   {
-    "task": "frame_check",
-    "provider": "claude"
-   },
-   {
-    "task": "cover",
-    "provider": "claude"
-   }
-  ]
+  "started": "2026-12-31T13:47:55+00:00",
+  "state": "running"
  }
 }
