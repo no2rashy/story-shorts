@@ -2,11 +2,11 @@
   "agents": {
     "analytics": {
       "state": "done",
-      "started": "2026-12-31T13:47:57+00:00",
+      "started": "2027-01-01T14:22:57+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-31T13:48:00+00:00",
-      "secs": 2.6,
+      "ended": "2027-01-01T14:22:59+00:00",
+      "secs": 1.5,
       "provider": null
     },
     "lesson": {
@@ -15,85 +15,117 @@
     },
     "reply": {
       "state": "done",
-      "started": "2026-12-31T13:48:03+00:00",
+      "started": "2027-01-01T14:23:02+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-31T13:48:05+00:00",
-      "secs": 1.8,
+      "ended": "2027-01-01T14:23:04+00:00",
+      "secs": 1.9,
       "provider": null
     },
     "research": {
       "state": "failed",
-      "started": "2026-12-31T13:48:07+00:00",
+      "started": "2027-01-01T14:23:05+00:00",
       "note": "",
       "error": "RuntimeError: YOUTUBE_API_KEY is not set",
-      "ended": "2026-12-31T13:48:08+00:00",
-      "secs": 1.8
+      "ended": "2027-01-01T14:23:07+00:00",
+      "secs": 1.5
     },
     "hook": {
       "state": "done",
-      "started": "2026-12-31T13:48:10+00:00",
+      "started": "2027-01-01T14:23:08+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-31T13:48:12+00:00",
-      "secs": 1.7,
+      "ended": "2027-01-01T14:23:10+00:00",
+      "secs": 1.5,
       "provider": null
     },
     "strategy": {
       "state": "done",
-      "started": "2026-12-31T13:48:14+00:00",
+      "started": "2027-01-01T14:23:12+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-31T13:48:18+00:00",
+      "ended": "2027-01-01T14:23:16+00:00",
       "secs": 4.5,
       "provider": "claude"
     },
     "script": {
       "state": "done",
-      "started": "2026-12-31T13:48:20+00:00",
+      "started": "2027-01-01T14:23:18+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-31T13:48:48+00:00",
-      "secs": 27.4,
+      "ended": "2027-01-01T14:23:36+00:00",
+      "secs": 18.6,
       "provider": "claude"
     },
     "video": {
       "state": "done",
-      "started": "2026-12-31T14:13:35+00:00",
+      "started": "2027-01-01T14:45:42+00:00",
       "note": "voice, captions, music",
       "error": null,
-      "ended": "2026-12-31T14:14:26+00:00",
-      "secs": 51.0,
+      "ended": "2027-01-01T14:46:15+00:00",
+      "secs": 33.2,
       "provider": null
     },
     "frame_check": {
       "state": "done",
-      "started": "2026-12-31T13:58:22+00:00",
+      "started": "2027-01-01T14:29:50+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-31T14:13:34+00:00",
-      "secs": 912.0,
+      "ended": "2027-01-01T14:45:40+00:00",
+      "secs": 950.0,
       "provider": "claude"
     },
     "cover": {
       "state": "done",
-      "started": "2026-12-31T14:14:28+00:00",
+      "started": "2027-01-01T14:46:17+00:00",
       "note": "",
       "error": null,
-      "ended": "2026-12-31T14:14:37+00:00",
-      "secs": 8.9,
+      "ended": "2027-01-01T14:46:27+00:00",
+      "secs": 10.4,
       "provider": "claude"
     },
     "review": {
       "state": "waiting",
-      "note": "The Clock That Wouldn't Strike Midnight",
-      "started": "2026-12-31T14:14:39+00:00"
+      "note": "The Night the Left Mittens Vanished",
+      "started": "2027-01-01T14:46:29+00:00"
     },
     "post": {
       "state": "idle"
     }
   },
   "runs": [
+    {
+      "id": "20270101-142255",
+      "kind": "daily",
+      "started": "2027-01-01T14:22:55+00:00",
+      "state": "done",
+      "ended": "2027-01-01T14:46:30+00:00",
+      "title": "The Night the Left Mittens Vanished",
+      "seconds": 43.1,
+      "took": 1413,
+      "brains": [
+        {
+          "task": "strategy",
+          "provider": "claude"
+        },
+        {
+          "task": "script",
+          "provider": "claude"
+        },
+        {
+          "task": "frame_check",
+          "provider": "claude"
+        },
+        {
+          "task": "frame_check",
+          "provider": "claude"
+        },
+        {
+          "task": "cover",
+          "provider": "claude"
+        }
+      ]
+    },
     {
       "id": "20261231-134755",
       "kind": "daily",
@@ -692,14 +724,14 @@
     }
   ],
   "run": {
-    "id": "20261231-134755",
+    "id": "20270101-142255",
     "kind": "daily",
-    "started": "2026-12-31T13:47:55+00:00",
+    "started": "2027-01-01T14:22:55+00:00",
     "state": "done",
-    "ended": "2026-12-31T14:14:41+00:00",
-    "title": "The Clock That Wouldn't Strike Midnight",
-    "seconds": 46.7,
-    "took": 1604,
+    "ended": "2027-01-01T14:46:30+00:00",
+    "title": "The Night the Left Mittens Vanished",
+    "seconds": 43.1,
+    "took": 1413,
     "brains": [
       {
         "task": "strategy",
