@@ -67,12 +67,12 @@
    "provider": null
   },
   "frame_check": {
-   "state": "running",
+   "state": "done",
    "started": "2027-01-01T14:29:50+00:00",
    "note": "",
    "error": null,
-   "ended": "2026-12-31T14:13:34+00:00",
-   "secs": 912.0,
+   "ended": "2027-01-01T14:45:40+00:00",
+   "secs": 950.0,
    "provider": "claude"
   },
   "cover": {
