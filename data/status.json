@@ -14,12 +14,12 @@
    "note": "nothing to measure yet"
   },
   "reply": {
-   "state": "running",
+   "state": "done",
    "started": "2027-01-01T14:23:02+00:00",
    "note": "",
    "error": null,
-   "ended": "2026-12-31T13:48:05+00:00",
-   "secs": 1.8,
+   "ended": "2027-01-01T14:23:04+00:00",
+   "secs": 1.9,
    "provider": null
   },
   "research": {
