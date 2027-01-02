@@ -2,11 +2,11 @@
   "agents": {
     "analytics": {
       "state": "done",
-      "started": "2027-01-01T14:22:57+00:00",
+      "started": "2027-01-02T12:55:54+00:00",
       "note": "",
       "error": null,
-      "ended": "2027-01-01T14:22:59+00:00",
-      "secs": 1.5,
+      "ended": "2027-01-02T12:55:56+00:00",
+      "secs": 1.8,
       "provider": null
     },
     "lesson": {
@@ -15,64 +15,64 @@
     },
     "reply": {
       "state": "done",
-      "started": "2027-01-01T14:23:02+00:00",
+      "started": "2027-01-02T12:56:00+00:00",
       "note": "",
       "error": null,
-      "ended": "2027-01-01T14:23:04+00:00",
-      "secs": 1.9,
+      "ended": "2027-01-02T12:56:02+00:00",
+      "secs": 1.8,
       "provider": null
     },
     "research": {
       "state": "failed",
-      "started": "2027-01-01T14:23:05+00:00",
+      "started": "2027-01-02T12:56:03+00:00",
       "note": "",
       "error": "RuntimeError: YOUTUBE_API_KEY is not set",
-      "ended": "2027-01-01T14:23:07+00:00",
-      "secs": 1.5
+      "ended": "2027-01-02T12:56:05+00:00",
+      "secs": 1.9
     },
     "hook": {
       "state": "done",
-      "started": "2027-01-01T14:23:08+00:00",
+      "started": "2027-01-02T12:56:07+00:00",
       "note": "",
       "error": null,
-      "ended": "2027-01-01T14:23:10+00:00",
-      "secs": 1.5,
+      "ended": "2027-01-02T12:56:09+00:00",
+      "secs": 1.8,
       "provider": null
     },
     "strategy": {
       "state": "done",
-      "started": "2027-01-01T14:23:12+00:00",
+      "started": "2027-01-02T12:56:10+00:00",
       "note": "",
       "error": null,
-      "ended": "2027-01-01T14:23:16+00:00",
-      "secs": 4.5,
+      "ended": "2027-01-02T12:56:15+00:00",
+      "secs": 4.2,
       "provider": "claude"
     },
     "script": {
       "state": "done",
-      "started": "2027-01-01T14:23:18+00:00",
+      "started": "2027-01-02T12:56:17+00:00",
       "note": "",
       "error": null,
-      "ended": "2027-01-01T14:23:36+00:00",
-      "secs": 18.6,
+      "ended": "2027-01-02T12:56:43+00:00",
+      "secs": 26.5,
       "provider": "claude"
     },
     "video": {
       "state": "done",
-      "started": "2027-01-01T14:45:42+00:00",
-      "note": "voice, captions, music",
+      "started": "2027-01-02T12:56:45+00:00",
+      "note": "drawing frames",
       "error": null,
-      "ended": "2027-01-01T14:46:15+00:00",
-      "secs": 33.2,
+      "ended": "2027-01-02T13:08:37+00:00",
+      "secs": 712.1,
       "provider": null
     },
     "frame_check": {
-      "state": "done",
-      "started": "2027-01-01T14:29:50+00:00",
+      "state": "failed",
+      "started": "2027-01-02T13:08:39+00:00",
       "note": "",
-      "error": null,
-      "ended": "2027-01-01T14:45:40+00:00",
-      "secs": 950.0,
+      "error": "RuntimeError: Pollinations didn't return an image: gen 402 application/json {\"success\":false,\"error\":{\"message\":\"This key only spends Quest balance. This request needs $0.0020 available. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_quest_pollen_only_quests | legacy 503 applicatio",
+      "ended": "2027-01-02T13:34:56+00:00",
+      "secs": 1577.9,
       "provider": "claude"
     },
     "cover": {
@@ -94,6 +94,31 @@
     }
   },
   "runs": [
+    {
+      "id": "20270102-125553",
+      "kind": "daily",
+      "started": "2027-01-02T12:55:53+00:00",
+      "state": "failed",
+      "ended": "2027-01-02T13:34:58+00:00",
+      "brains": [
+        {
+          "task": "strategy",
+          "provider": "claude"
+        },
+        {
+          "task": "script",
+          "provider": "claude"
+        },
+        {
+          "task": "frame_check",
+          "provider": "claude"
+        },
+        {
+          "task": "frame_check",
+          "provider": "claude"
+        }
+      ]
+    },
     {
       "id": "20270101-142255",
       "kind": "daily",
@@ -724,14 +749,11 @@
     }
   ],
   "run": {
-    "id": "20270101-142255",
+    "id": "20270102-125553",
     "kind": "daily",
-    "started": "2027-01-01T14:22:55+00:00",
-    "state": "done",
-    "ended": "2027-01-01T14:46:30+00:00",
-    "title": "The Night the Left Mittens Vanished",
-    "seconds": 43.1,
-    "took": 1413,
+    "started": "2027-01-02T12:55:53+00:00",
+    "state": "failed",
+    "ended": "2027-01-02T13:34:58+00:00",
     "brains": [
       {
         "task": "strategy",
@@ -747,10 +769,6 @@
       },
       {
         "task": "frame_check",
-        "provider": "claude"
-      },
-      {
-        "task": "cover",
         "provider": "claude"
       }
     ]
