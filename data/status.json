@@ -67,12 +67,12 @@
    "provider": null
   },
   "frame_check": {
-   "state": "running",
+   "state": "failed",
    "started": "2027-01-02T13:08:39+00:00",
    "note": "",
-   "error": null,
-   "ended": "2027-01-01T14:45:40+00:00",
-   "secs": 950.0,
+   "error": "RuntimeError: Pollinations didn't return an image: gen 402 application/json {\"success\":false,\"error\":{\"message\":\"This key only spends Quest balance. This request needs $0.0020 available. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_quest_pollen_only_quests | legacy 503 applicatio",
+   "ended": "2027-01-02T13:34:56+00:00",
+   "secs": 1577.9,
    "provider": "claude"
   },
   "cover": {
