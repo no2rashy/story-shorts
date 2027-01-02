@@ -14,8 +14,8 @@
    "note": "nothing to measure yet"
   },
   "reply": {
-   "state": "done",
-   "started": "2027-01-01T14:23:02+00:00",
+   "state": "running",
+   "started": "2027-01-02T12:56:00+00:00",
    "note": "",
    "error": null,
    "ended": "2027-01-01T14:23:04+00:00",
